@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forkful | Reports & Analytics</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Poppins & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./admin_reports.css" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="../shared/forkfulNav.css">
+    <link rel="stylesheet" href="../shared/forkfulSkeleton.css">
+    <link rel="stylesheet" href="../shared/forkfulTables.css">
+</head>
+
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="brand">
+            <div class="logo-circle">
+                <img class="forkful-logo-mark" src="/forkful-logo.svg" alt="Forkful Pasta Bar logo">
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">Forkful</span>
+                <span class="brand-subtitle">PASTA BAR</span>
+            </div>
+        </div>
+
+        <nav class="nav-icons">
+            <a href="../admin_dashboard/admin_dashboard.html" class="nav-btn" title="Home" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+            <a href="../admin_reservation_approvals/admin_reservation_approvals.html" class="nav-btn" title="Reservation Approval Requests" aria-label="Reservation Approval Requests"><i class="fa-solid fa-clipboard-check"></i><span class="nav-count-badge" id="pendingApprovalsNavBadge" hidden></span></a>
+            <a href="../admin_manage_employees/admin_manage_employees.html" class="nav-btn" title="Employees" aria-label="Employees"><i class="fa-solid fa-users-gear"></i></a>
+            <a href="../admin_manage_tickets/admin_manage_tickets.html" class="nav-btn" title="Events and Tickets" aria-label="Events and Tickets"><i class="fa-solid fa-ticket"></i></a>
+            <a href="../admin_manage_content/admin_manage_content.html" class="nav-btn" title="Landing Page & Menu" aria-label="Landing Page and Menu"><i class="fa-solid fa-images"></i></a>
+            <a href="../admin_reports/admin_reports.html" class="nav-btn" title="Reports" aria-label="Reports"><i class="fa-solid fa-chart-line"></i></a>
+            <a href="../admin_activity_log/admin_activity_log.html" class="nav-btn" title="Activity Log" aria-label="Activity Log"><i class="fa-solid fa-clock-rotate-left"></i></a>
+            <a href="../admin_profile/admin_profile.html" class="nav-btn" title="Profile" aria-label="Profile"><i class="fa-solid fa-circle-user"></i></a>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container-fluid page-wrap">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">BUSINESS OVERVIEW</p>
+                <h1>Reports & Analytics</h1>
+                <p>Live metrics from your Forkful Supabase database.</p>
+            </div>
+            <span id="currentRole" class="role-pill">Checking role…</span>
+        </div>
+
+        <!-- Reporting Period Filter Panel -->
+        <section class="panel filter-panel">
+            <div>
+                <h2>Reporting period</h2>
+                <p>Choose a date range to filter reservations, registrations, active customers, and sales.</p>
+            </div>
+            <div class="filter-controls">
+                <select id="periodPreset" class="form-select">
+            <option value="all" selected>All Records</option>
+            <option value="week">This week</option>
+            <option value="month">This month</option>
+            <option value="custom">Custom range</option>
+          </select>
+                <input id="fromDate" type="date" class="form-control" />
+                <input id="toDate" type="date" class="form-control" />
+                <button id="applyButton" class="btn btn-burgundy">Apply filters</button>
+            </div>
+            <p id="pageMessage" class="status-message" role="status"></p>
+        </section>
+
+        <!-- Statistics Grid Cards -->
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span>Total reservations</span>
+                <strong id="totalReservations" class="skeleton skeleton-text"></strong>
+                <small>Within selected period</small>
+            </article>
+            <article class="stat-card">
+                <span>Pending requests</span>
+                <strong id="pendingReservations" class="skeleton skeleton-text"></strong>
+                <small>Awaiting staff review</small>
+            </article>
+            <article class="stat-card">
+                <span>Event registrations</span>
+                <strong id="eventRegistrations" class="skeleton skeleton-text"></strong>
+                <small>Within selected period</small>
+            </article>
+            <article class="stat-card">
+                <span>Total payments collected</span>
+                <strong id="paidRevenue" class="skeleton skeleton-text"></strong>
+                <small>Paid payments; excludes completed refunds</small>
+            </article>
+            <article class="stat-card">
+                <span>Refunds recorded</span>
+                <strong id="refundedRevenue" class="skeleton skeleton-text"></strong>
+                <small>Simulated refunds in the selected period</small>
+            </article>
+            <article class="stat-card">
+                <span>Active customers</span>
+                <strong id="activeCustomers" class="skeleton skeleton-text"></strong>
+                <small>Unique customers in period</small>
+            </article>
+            <article class="stat-card">
+                <span>Active employees</span>
+                <strong id="activeEmployees" class="skeleton skeleton-text"></strong>
+                <small>Current active accounts</small>
+            </article>
+        </section>
+
+        <!-- Charts Grid -->
+        <section class="charts-grid">
+            <article class="panel chart-panel">
+                <h2>Reservation status</h2>
+                <canvas id="reservationStatusChart"></canvas>
+            </article>
+            <article class="panel chart-panel">
+                <h2>Lunch vs Dinner</h2>
+                <canvas id="reservationBlockChart"></canvas>
+            </article>
+            <article class="panel chart-panel wide-chart">
+                <h2>Monthly payments collected</h2>
+                <canvas id="monthlySalesChart"></canvas>
+            </article>
+            <article class="panel chart-panel">
+                <h2>Event registration status</h2>
+                <canvas id="registrationStatusChart"></canvas>
+            </article>
+        </section>
+
+        <!-- Payment History Table Panel -->
+        <section class="panel">
+            <div class="section-head">
+                <div>
+                    <h2>Payment history</h2>
+                    <p>Download an easy-to-read Excel report with totals, payment records, and full transaction details.</p>
+                </div>
+                <div class="payment-export-actions">
+                    <span id="paymentTableCount" class="count-pill">0 records</span>
+                    <button id="downloadPaymentCsv" type="button" class="btn btn-burgundy" title="Download a formatted Excel payment report">
+              <i class="fa-solid fa-file-excel" aria-hidden="true"></i>
+              Download Excel Report
+            </button>
+                </div>
+            </div>
+            <div class="table-responsive table-scroll">
+                <table class="table align-middle table-sticky">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Refund status</th>
+                            <th>Refund amount</th>
+                            <th>Refunded at</th>
+                            <th>Created at</th>
+                            <th>View</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentRows">
+                        <tr class="skeleton-row">
+                            <td colspan="9"><span class="skeleton skeleton-line"></span></td>
+                        </tr>
+                        <tr class="skeleton-row">
+                            <td colspan="9"><span class="skeleton skeleton-line medium"></span></td>
+                        </tr>
+                        <tr class="skeleton-row">
+                            <td colspan="9"><span class="skeleton skeleton-line short"></span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reservation Details Table Panel -->
+        <section class="panel">
+            <div class="section-head">
+                <div>
+                    <h2>Reservation details</h2>
+                    <p>Records included in the selected period.</p>
+                </div>
+                <span id="reservationTableCount" class="count-pill">0 records</span>
+            </div>
+            <div class="table-responsive table-scroll">
+                <table class="table align-middle table-sticky">
+                    <thead>
+                        <tr>
+                            <th>Reservation</th>
+                            <th>Date & time</th>
+                            <th>Customer ID</th>
+                            <th>Guests</th>
+                            <th>Block</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reservationRows">
+                        <tr class="skeleton-row">
+                            <td colspan="6"><span class="skeleton skeleton-line"></span></td>
+                        </tr>
+                        <tr class="skeleton-row">
+                            <td colspan="6"><span class="skeleton skeleton-line medium"></span></td>
+                        </tr>
+                        <tr class="skeleton-row">
+                            <td colspan="6"><span class="skeleton skeleton-line short"></span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Recent System Activity Panel -->
+        <section class="panel">
+            <div class="section-head">
+                <div>
+                    <h2>Recent system activity</h2>
+                    <p>Latest recorded administrative and employee actions.</p>
+                </div>
+                <a class="text-link" href="../admin_activity_log/admin_activity_log.html">View full activity log →</a>
+            </div>
+            <div class="table-responsive table-scroll">
+                <table class="table align-middle table-sticky">
+                    <thead>
+                        <tr>
+                            <th>When</th>
+                            <th>Employee</th>
+                            <th>Role</th>
+                            <th>Module</th>
+                            <th>Action</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentActivityRows">
+                        <tr class="skeleton-row">
+                            <td colspan="6"><span class="skeleton skeleton-line"></span></td>
+                        </tr>
+                        <tr class="skeleton-row">
+                            <td colspan="6"><span class="skeleton skeleton-line medium"></span></td>
+                        </tr>
+                        <tr class="skeleton-row">
+                            <td colspan="6"><span class="skeleton skeleton-line short"></span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="paymentDetailsModal" class="payment-detail-overlay" hidden aria-hidden="true">
+        <section class="payment-detail-card" role="dialog" aria-modal="true" aria-labelledby="paymentDetailsTitle">
+            <header class="payment-detail-head">
+                <div><span class="eyebrow">PAYMENT HISTORY</span>
+                    <h2 id="paymentDetailsTitle">Reservation Details</h2>
+                </div>
+                <button id="closePaymentDetails" class="payment-detail-close" type="button" aria-label="Close details">&times;</button>
+            </header>
+            <p id="paymentDetailsMessage" class="payment-detail-message" role="status">Loading details…</p>
+            <div id="paymentDetailsContent" hidden>
+                <div class="payment-detail-section">
+                    <h3>Reservation</h3>
+                    <dl class="payment-detail-grid">
+                        <div><dt>Customer</dt>
+                            <dd id="paymentDetailCustomer">—</dd>
+                        </div>
+                        <div><dt>Guests</dt>
+                            <dd id="paymentDetailGuests">—</dd>
+                        </div>
+                        <div><dt>Date</dt>
+                            <dd id="paymentDetailDate">—</dd>
+                        </div>
+                        <div><dt>Time Block</dt>
+                            <dd id="paymentDetailBlock">—</dd>
+                        </div>
+                        <div><dt>Exact Time</dt>
+                            <dd id="paymentDetailTime">—</dd>
+                        </div>
+                        <div><dt>Seating</dt>
+                            <dd id="paymentDetailSeating">—</dd>
+                        </div>
+                        <div><dt>Status</dt>
+                            <dd id="paymentDetailStatus">—</dd>
+                        </div>
+                    </dl>
+                </div>
+                <div class="payment-detail-section">
+                    <h3>Pre-order</h3>
+                    <div id="paymentDetailItems" class="payment-detail-items">No pre-order.</div>
+                    <dl class="payment-detail-totals">
+                        <div><dt>Order Total</dt>
+                            <dd id="paymentDetailOrderTotal">—</dd>
+                        </div>
+                        <div><dt>Reservation Fee</dt>
+                            <dd id="paymentDetailFee">—</dd>
+                        </div>
+                        <div><dt>Remaining Balance</dt>
+                            <dd id="paymentDetailBalance">—</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- External Script -->
+    <script type="module" src="./admin_reports.ts"></script>
+    <script type="module" src="../shared/adminApprovalBadge.ts"></script>
+</body>
+
+</html>

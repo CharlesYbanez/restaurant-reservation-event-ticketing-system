@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forkful Admin Dashboard</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Poppins & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- External CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./admin_dashboard.css">
+    <link rel="stylesheet" href="../shared/theme.css">
+    <link rel="stylesheet" href="../shared/forkfulNav.css">
+    <link rel="stylesheet" href="../shared/forkfulSkeleton.css">
+    <link rel="stylesheet" href="../shared/forkfulTables.css">
+</head>
+
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="brand">
+            <div class="logo-circle">
+                <img class="forkful-logo-mark" src="/forkful-logo.svg" alt="Forkful Pasta Bar logo">
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">Forkful</span>
+                <span class="brand-subtitle">PASTA BAR</span>
+            </div>
+        </div>
+
+        <nav class="nav-icons">
+            <a href="../admin_dashboard/admin_dashboard.html" class="nav-btn" title="Home" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+            <a href="../admin_reservation_approvals/admin_reservation_approvals.html" class="nav-btn" title="Reservation Approval Requests" aria-label="Reservation Approval Requests"><i class="fa-solid fa-clipboard-check"></i><span class="nav-count-badge" id="pendingApprovalsNavBadge" hidden></span></a>
+            <a href="../admin_manage_employees/admin_manage_employees.html" class="nav-btn" title="Employees" aria-label="Employees"><i class="fa-solid fa-users-gear"></i></a>
+            <a href="../admin_manage_tickets/admin_manage_tickets.html" class="nav-btn" title="Events and Tickets" aria-label="Events and Tickets"><i class="fa-solid fa-ticket"></i></a>
+            <a href="../admin_manage_content/admin_manage_content.html" class="nav-btn" title="Landing Page & Menu" aria-label="Landing Page and Menu"><i class="fa-solid fa-images"></i></a>
+            <a href="../admin_reports/admin_reports.html" class="nav-btn" title="Reports" aria-label="Reports"><i class="fa-solid fa-chart-line"></i></a>
+            <a href="../admin_activity_log/admin_activity_log.html" class="nav-btn" title="Activity Log" aria-label="Activity Log"><i class="fa-solid fa-clock-rotate-left"></i></a>
+            <a href="../admin_profile/admin_profile.html" class="nav-btn" title="Profile" aria-label="Profile"><i class="fa-solid fa-circle-user"></i></a>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container-fluid dashboard-wrapper">
+        <div class="dashboard-card">
+            <h2 class="dashboard-title">Admin Dashboard</h2>
+            <p id="dashboardLoadMessage" style="color:#806e69;font-size:13px;">Loading live Supabase data…</p>
+
+            <div class="dashboard-grid">
+
+                <!-- Total Reservations Card -->
+                <article class="stat-card clickable" onclick="openModal('total_reservations')">
+                    <div class="card-header">
+                        <h3>TOTAL RESERVATIONS</h3>
+                    </div>
+                    <div class="card-body">
+                        <span class="stat-number skeleton skeleton-text"></span>
+                        <div class="sparkline-container">
+                            <svg viewBox="0 0 300 60" class="sparkline-svg">
+                <defs>
+                  <linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#3B070B" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#3B070B" stop-opacity="0.0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,45 Q20,25 40,38 T80,30 T120,40 T160,20 T200,28 T240,15 T280,22 L300,10 L300,60 L0,60 Z" fill="url(#grad1)" />
+                <path d="M0,45 Q20,25 40,38 T80,30 T120,40 T160,20 T200,28 T240,15 T280,22 L300,10" fill="none" stroke="#3B070B" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+                        </div>
+                    </div>
+                    <div class="card-footer-hint">Click to view details &rarr;</div>
+                </article>
+
+                <!-- Event Registrations Card -->
+                <article class="stat-card clickable" onclick="openModal('event_registrations')">
+                    <div class="card-header">
+                        <h3>EVENT REGISTRATIONS</h3>
+                    </div>
+                    <div class="card-body">
+                        <span class="stat-number skeleton skeleton-text"></span>
+                        <div class="sparkline-container">
+                            <svg viewBox="0 0 300 60" class="sparkline-svg">
+                <defs>
+                  <linearGradient id="grad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#3B070B" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#3B070B" stop-opacity="0.0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,50 Q25,45 50,35 T100,42 T150,25 T200,32 T250,18 L300,12 L300,60 L0,60 Z" fill="url(#grad2)" />
+                <path d="M0,50 Q25,45 50,35 T100,42 T150,25 T200,32 T250,18 L300,12" fill="none" stroke="#3B070B" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+                        </div>
+                    </div>
+                    <div class="card-footer-hint">Click to view details &rarr;</div>
+                </article>
+
+                <!-- Total Payments Collected Card -->
+                <article class="stat-card clickable" onclick="openModal('payment_history')">
+                    <div class="card-header">
+                        <h3>TOTAL PAYMENTS COLLECTED</h3>
+                    </div>
+                    <div class="card-body"><span class="stat-number skeleton skeleton-text" id="totalPaymentsCollected"></span>
+                        <div class="sparkline-container"><i class="fa-solid fa-money-bill-wave" style="font-size:34px;color:#3B070B;"></i></div>
+                    </div>
+                    <div class="card-footer-hint">Paid payments only · Click to view details &rarr;</div>
+                </article>
+
+                <!-- Recent Activity Feed Card -->
+                <article class="activity-card clickable" onclick="window.location.href='../admin_activity_log/admin_activity_log.html'">
+                    <div class="card-header">
+                        <h3>RECENT ACTIVITY FEED</h3>
+                    </div>
+
+                    <div class="activity-list" aria-busy="true">
+                        <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+                        <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+                        <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+                    </div>
+                    <div class="card-footer-hint">Click to view full activity log &rarr;</div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Popup -->
+    <div id="dataModal" class="modal-backdrop">
+        <div class="modal-box">
+            <header class="modal-header">
+                <h3 id="modalTitle">Modal Title</h3>
+                <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+            </header>
+
+            <div class="modal-body" id="modalBody">
+                <div class="loading-spinner">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i> Loading database records...
+                </div>
+            </div>
+
+            <footer class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Close</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- External JavaScript -->
+    <script type="module" src="../shared/activeNav.ts"></script>
+    <script type="module" src="./admin_dashboard.js"></script>
+    <script type="module" src="../shared/forkfulTableTools.js"></script>
+</body>
+
+</html>

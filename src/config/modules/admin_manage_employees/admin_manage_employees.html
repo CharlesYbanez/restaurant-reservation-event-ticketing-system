@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forkful | Employee Management</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Poppins & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./admin_manage_employees.css" />
+    <link rel="stylesheet" href="../shared/theme.css">
+    <link rel="stylesheet" href="../shared/forkfulNav.css">
+    <link rel="stylesheet" href="../shared/forkfulSkeleton.css">
+    <link rel="stylesheet" href="../shared/forkfulTables.css">
+</head>
+
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+
+        <div class="brand">
+
+            <div class="logo-circle">
+
+                <img class="forkful-logo-mark" src="/forkful-logo.svg" alt="Forkful Pasta Bar logo">
+
+            </div>
+
+            <div class="brand-text">
+
+                <span class="brand-title">Forkful</span>
+
+                <span class="brand-subtitle">PASTA BAR</span>
+
+            </div>
+        </div>
+
+        <nav class="nav-icons">
+            <a href="../admin_dashboard/admin_dashboard.html" class="nav-btn" title="Home" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+            <a href="../admin_reservation_approvals/admin_reservation_approvals.html" class="nav-btn" title="Reservation Approval Requests" aria-label="Reservation Approval Requests"><i class="fa-solid fa-clipboard-check"></i><span class="nav-count-badge" id="pendingApprovalsNavBadge" hidden></span></a>
+            <a href="../admin_manage_employees/admin_manage_employees.html" class="nav-btn" title="Employees" aria-label="Employees"><i class="fa-solid fa-users-gear"></i></a>
+            <a href="../admin_manage_tickets/admin_manage_tickets.html" class="nav-btn" title="Events and Tickets" aria-label="Events and Tickets"><i class="fa-solid fa-ticket"></i></a>
+            <a href="../admin_manage_content/admin_manage_content.html" class="nav-btn" title="Landing Page & Menu" aria-label="Landing Page and Menu"><i class="fa-solid fa-images"></i></a>
+            <a href="../admin_reports/admin_reports.html" class="nav-btn" title="Reports" aria-label="Reports"><i class="fa-solid fa-chart-line"></i></a>
+            <a href="../admin_activity_log/admin_activity_log.html" class="nav-btn" title="Activity Log" aria-label="Activity Log"><i class="fa-solid fa-clock-rotate-left"></i></a>
+            <a href="../admin_profile/admin_profile.html" class="nav-btn" title="Profile" aria-label="Profile"><i class="fa-solid fa-circle-user"></i></a>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container-fluid page-wrap">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">TEAM ACCESS</p>
+                <h1>Employee Management</h1>
+                <p>Create employee accounts and manage roles and access.</p>
+            </div>
+            <span class="role-pill" id="currentRole">Checking role…</span>
+        </div>
+
+        <!-- Add Employee Panel -->
+        <section class="panel create-panel">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                <div>
+                    <h2>Add an employee</h2>
+                    <p>Employee IDs are generated automatically. Share the temporary password securely.</p>
+                </div>
+                <button id="openCreateEmployeeModal" class="btn btn-burgundy" type="button">Create Employee</button>
+            </div>
+        </section>
+
+        <!-- Employee List Panel -->
+        <section class="panel">
+            <div class="table-tools">
+                <div>
+                    <h2>Employees</h2>
+                    <p id="employeeCount" class="skeleton skeleton-text"></p>
+                </div>
+                <div class="filters">
+                    <input id="searchInput" class="form-control" placeholder="Search name, ID, email" />
+                    <select id="statusFilter" class="form-select">
+              <option value="all">All statuses</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+                    <select id="roleFilter" class="form-select">
+              <option value="all">All roles</option>
+              <option>Superadmin</option>
+              <option>Admin</option>
+              <option>Staff</option>
+            </select>
+                    <button id="refreshButton" class="btn btn-outline-secondary">Refresh</button>
+                </div>
+            </div>
+
+            <div class="table-responsive table-scroll">
+                <table class="table align-middle table-sticky">
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Contact</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeRows">
+                        <tr class="skeleton-row">
+                            <td colspan="7"><span class="skeleton skeleton-line"></span></td>
+                        </tr>
+                        <tr class="skeleton-row">
+                            <td colspan="7"><span class="skeleton skeleton-line medium"></span></td>
+                        </tr>
+                        <tr class="skeleton-row">
+                            <td colspan="7"><span class="skeleton skeleton-line short"></span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="pageMessage" class="status-message" role="status"></p>
+        </section>
+    </main>
+
+
+    <!-- FORKFUL: Create employee modal -->
+    <div id="createEmployeeModal" class="forkful-modal-overlay" hidden>
+        <section class="forkful-modal-card" role="dialog" aria-modal="true" aria-labelledby="createEmployeeTitle">
+            <header class="forkful-modal-header">
+                <h2 id="createEmployeeTitle">Create Employee</h2><button type="button" class="forkful-modal-close" data-close-modal="createEmployeeModal" aria-label="Close">&times;</button></header>
+            <form id="createEmployeeForm" novalidate>
+                <div class="forkful-modal-body">
+                    <div class="forkful-modal-form-grid">
+                        <div class="forkful-modal-field">
+                            <label for="createFirstName">First name</label>
+                            <input id="createFirstName" name="first_name" autocomplete="given-name" placeholder="Enter first name" required />
+                            <small class="text-danger" data-error-for="first_name" hidden></small>
+                        </div>
+                        <div class="forkful-modal-field">
+                            <label for="createLastName">Last name</label>
+                            <input id="createLastName" name="last_name" autocomplete="family-name" placeholder="Enter last name" required />
+                            <small class="text-danger" data-error-for="last_name" hidden></small>
+                        </div>
+                        <div class="forkful-modal-field">
+                            <label for="createEmail">Contact email</label>
+                            <input id="createEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com" />
+                            <small class="text-danger" data-error-for="email" hidden></small>
+                        </div>
+                        <div class="forkful-modal-field">
+                            <label for="createPhone">Contact number</label>
+                            <input id="createPhone" name="phone" type="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="09[0-9]{9}" placeholder="09XXXXXXXXX" />
+                            <small class="text-danger" data-error-for="phone" hidden></small>
+                        </div>
+                        <div class="forkful-modal-field">
+                            <label for="createPassword">Temporary password</label>
+                            <input id="createPassword" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required />
+                            <small class="text-danger" data-error-for="password" hidden></small>
+                        </div>
+                        <div class="forkful-modal-field">
+                            <label for="newRole">Role</label>
+                            <select class="form-select" name="role_name" id="newRole" required>
+                  <option value="Staff">Staff</option>
+                  <option value="Admin">Admin</option>
+                </select>
+                        </div>
+                    </div>
+                </div>
+                <footer class="forkful-modal-footer"><button type="button" class="forkful-button forkful-button-secondary" data-close-modal="createEmployeeModal">Cancel</button><button id="createEmployeeSubmit" type="submit" class="forkful-button forkful-button-primary">Create Employee</button></footer>
+            </form>
+        </section>
+    </div>
+
+    <!-- FORKFUL: Create employee success/error notification modal -->
+    <div id="createEmployeeResultModal" class="forkful-modal-overlay" hidden>
+        <section class="forkful-modal-card" role="dialog" aria-modal="true" aria-labelledby="createEmployeeResultTitle">
+            <header class="forkful-modal-header">
+                <h2 id="createEmployeeResultTitle">Employee created successfully</h2><button type="button" class="forkful-modal-close" data-close-modal="createEmployeeResultModal" aria-label="Close">&times;</button></header>
+            <div class="forkful-modal-body">
+                <p id="createEmployeeResultMessage" class="forkful-confirm-message" role="status"></p>
+            </div>
+            <footer class="forkful-modal-footer"><button type="button" class="forkful-button forkful-button-primary" data-close-modal="createEmployeeResultModal">Close</button></footer>
+        </section>
+    </div>
+
+    <!-- FORKFUL: Employee edit modal -->
+    <div id="employeeEditModal" class="forkful-modal-overlay" hidden>
+        <section class="forkful-modal-card" role="dialog" aria-modal="true" aria-labelledby="employeeEditTitle">
+            <header class="forkful-modal-header">
+                <h2 id="employeeEditTitle">Edit Employee</h2><button type="button" class="forkful-modal-close" data-close-modal="employeeEditModal" aria-label="Close">&times;</button></header>
+            <form id="employeeEditForm" novalidate>
+                <div class="forkful-modal-body"><input type="hidden" name="employee_id" id="editEmployeeId" />
+                    <div class="forkful-modal-form-grid">
+                        <div class="forkful-modal-field"><label for="editFirstName">First name</label><input id="editFirstName" name="first_name" placeholder="Enter first name" required /><small class="text-danger" data-error-for="first_name" hidden></small></div>
+                        <div class="forkful-modal-field"><label for="editLastName">Last name</label><input id="editLastName" name="last_name" placeholder="Enter last name" required /><small class="text-danger" data-error-for="last_name" hidden></small></div>
+                        <div class="forkful-modal-field"><label for="editEmail">Contact email</label><input id="editEmail" name="email" type="email" placeholder="Enter contact email" /><small class="text-danger" data-error-for="email" hidden></small></div>
+                        <div class="forkful-modal-field"><label for="editPhone">Phone</label><input id="editPhone" name="phone" type="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="09[0-9]{9}" placeholder="09XXXXXXXXX" /><small class="text-danger" data-error-for="phone"
+                                hidden></small></div>
+                    </div>
+                </div>
+                <footer class="forkful-modal-footer"><button type="button" class="forkful-button forkful-button-secondary" data-close-modal="employeeEditModal">Cancel</button><button type="submit" class="forkful-button forkful-button-primary">Save changes</button></footer>
+            </form>
+        </section>
+    </div>
+
+    <!-- FORKFUL: Employee role modal -->
+    <div id="employeeRoleModal" class="forkful-modal-overlay" hidden>
+        <section class="forkful-modal-card" role="dialog" aria-modal="true" aria-labelledby="employeeRoleTitle">
+            <header class="forkful-modal-header">
+                <h2 id="employeeRoleTitle">Change Employee Role</h2><button type="button" class="forkful-modal-close" data-close-modal="employeeRoleModal" aria-label="Close">&times;</button></header>
+            <form id="employeeRoleForm">
+                <div class="forkful-modal-body"><input type="hidden" name="employee_id" id="roleEmployeeId" />
+                    <div class="forkful-modal-field"><label for="editEmployeeRole">Role</label><select id="editEmployeeRole" name="role_name" required><option value="Staff">Staff</option><option value="Admin">Admin</option><option value="Superadmin">Superadmin</option></select></div>
+                </div>
+                <footer class="forkful-modal-footer"><button type="button" class="forkful-button forkful-button-secondary" data-close-modal="employeeRoleModal">Cancel</button><button type="submit" class="forkful-button forkful-button-primary">Save role</button></footer>
+            </form>
+        </section>
+    </div>
+
+    <!-- FORKFUL: Employee password reset modal -->
+    <div id="employeeResetModal" class="forkful-modal-overlay" hidden>
+        <section class="forkful-modal-card" role="dialog" aria-modal="true" aria-labelledby="employeeResetTitle">
+            <header class="forkful-modal-header">
+                <h2 id="employeeResetTitle">Reset Employee Password</h2><button type="button" class="forkful-modal-close" data-close-modal="employeeResetModal" aria-label="Close">&times;</button></header>
+            <form id="employeeResetForm">
+                <div class="forkful-modal-body"><input type="hidden" name="employee_id" id="resetEmployeeId" />
+                    <p class="forkful-confirm-message" id="resetEmployeeMessage">Set a new temporary password for this employee.</p>
+                    <div class="forkful-modal-field"><label for="resetEmployeePassword">New temporary password</label><input id="resetEmployeePassword" name="password" type="password" minlength="8" placeholder="At least 8 characters" required /></div>
+                </div>
+                <footer class="forkful-modal-footer"><button type="button" class="forkful-button forkful-button-secondary" data-close-modal="employeeResetModal">Cancel</button><button type="submit" class="forkful-button forkful-button-primary">Reset password</button></footer>
+            </form>
+        </section>
+    </div>
+
+    <!-- External TypeScript/JavaScript Module -->
+    <script type="module" src="./admin_manage_employees.ts"></script>
+    <script type="module" src="../shared/adminApprovalBadge.ts"></script>
+</body>
+
+</html>

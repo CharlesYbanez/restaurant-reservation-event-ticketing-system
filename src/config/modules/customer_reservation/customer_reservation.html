@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forkful - Table Reservation</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Stylesheet -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="./customer_reservation.css">
+  <link rel="stylesheet" href="../shared/forkfulPayment.css">
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/forkfulSkeleton.css">
+  <link rel="stylesheet" href="../shared/forkfulTables.css">
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="logo-circle">
+          <img class="forkful-logo-mark" src="/forkful-logo.svg" alt="Forkful Pasta Bar logo">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Forkful</span>
+          <span class="brand-subtitle">PASTA BAR</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="../customer_dashboard/customer_dashboard.html" class="nav-item" title="Dashboard">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        </a>
+        <a href="./customer_reservation.html" class="nav-item active" title="Reservations">
+          <i class="fa-solid fa-utensils"></i>
+          <span>Reserve</span>
+        </a>
+        <a href="../customer_explore_events/customer_explore_events.html" class="nav-item" title="Events">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>Events</span>
+        </a>
+        <a href="../customer_manage_event/customer_manage_event.html" class="nav-item" title="Manage Reservations">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>Manage Reservations</span>
+        </a>
+        <a href="../customer_manage_account/customer_manage_account.html" class="nav-item profile-badge" title="Profile">
+          <i class="fa-regular fa-user"></i>
+          <span>Account</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN RESERVATION CONTAINER -->
+  <main class="container-fluid reservation-wrapper">
+    <div class="reservation-card">
+
+      <!-- HERO BANNER -->
+      <section class="reservation-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="hero-tag" id="reservations">Table Booking</span>
+          <h1 class="hero-title">RESERVATION</h1>
+          <p class="hero-subtitle">Reserve your place at Forkful and savour our handcrafted authentic pasta.</p>
+        </div>
+      </section>
+
+      <!-- RESERVATION CONTENT GRID -->
+      <div class="reservation-grid" id="reservationGrid">
+
+        <!-- LEFT: FORM SECTION -->
+        <form class="booking-form" id="reservationForm">
+
+          <!-- SCHEDULE & TIME SLOT GROUP -->
+          <div class="form-section">
+            <h2 class="section-heading">
+              <i class="fa-regular fa-calendar-days"></i> Schedule & Time Slot
+            </h2>
+
+            <!-- Stable two-column layout: form controls are independent of calendar height. -->
+            <div class="reservation-schedule-layout">
+              <div class="reservation-schedule-controls">
+              <!-- GUEST COUNT FIELD -->
+              <div class="input-group">
+                <label for="guestCount">Guest Count *</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-users input-icon"></i>
+                  <select id="guestCount" required>
+                    <option value="1">1 Person</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="5">5 Guests</option>
+                    <option value="6" selected>6 Guests</option>
+                    <option value="7">7 Guests</option>
+                    <option value="8">8 Guests</option>
+                  </select>
+                </div>
+                <small class="guest-count-note">Maximum of 8 guests per reservation.</small>
+              </div>
+
+            <!-- TIME BLOCK SELECTION -->
+            <div class="form-row">
+              <div class="input-group">
+                <label>Time Block Selection *</label>
+                <div class="time-slots">
+
+                  <label class="time-pill">
+                    <input type="radio" name="timeBlock" value="lunch" required>
+                    <span>Lunch · 12 PM–5 PM</span>
+                  </label>
+
+                  <label class="time-pill">
+                    <input type="radio" name="timeBlock" value="dinner" required>
+                    <span>Dinner · 5 PM–11 PM</span>
+                  </label>
+
+                </div>
+              </div>
+            </div>
+
+            <!-- EXACT RESERVATION TIME -->
+            <div class="form-row">
+              <div class="input-group">
+                <label for="reservationTime">Exact Reservation Time *</label>
+                <div class="input-wrapper">
+                  <i class="fa-regular fa-clock input-icon"></i>
+                  <select id="reservationTime" required disabled>
+                    <option value="">Choose a date and meal period first</option>
+                  </select>
+                </div>
+                <small id="reservationTimeHint" class="form-hint">Each booking reserves the table for 90 minutes. Available times are offered every 30 minutes.</small>
+              </div>
+            </div>
+
+            <!-- SEATING PREFERENCE -->
+            <div class="form-row">
+              <div class="input-group">
+                <label>Seating Preference *</label>
+                <div class="time-slots">
+
+                  <label class="time-pill">
+                    <input type="radio" name="seatingArea" value="alfresco" required>
+                    <span>
+                      <strong>Alfresco</strong>
+                      <small>Outdoor seating in an open-air dining area.</small>
+                    </span>
+                  </label>
+
+                  <label class="time-pill">
+                    <input type="radio" name="seatingArea" value="dine_inside" required>
+                    <span>
+                      <strong>Dine Inside</strong>
+                      <small>Indoor seating inside the restaurant.</small>
+                    </span>
+                  </label>
+
+                </div>
+              </div>
+            </div>
+              </div>
+
+              <!-- DATE FIELD -->
+              <div class="input-group customer-calendar-field">
+                <label for="reservationDate">Select Date *</label>
+                <input type="date" id="reservationDate" aria-hidden="true" tabindex="-1">
+                <div class="customer-calendar" aria-label="Reservation date calendar">
+                  <div class="customer-calendar-head">
+                    <button type="button" id="customerCalendarPrevious" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                    <strong id="customerCalendarMonth">Loading calendar…</strong>
+                    <button type="button" id="customerCalendarNext" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+                  </div>
+                  <div class="customer-calendar-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+                  <div id="customerCalendarDays" class="customer-calendar-days" aria-live="polite"></div>
+                  <div class="customer-calendar-legend"><span><i class="available-dot"></i> Available</span><span><i class="event-dot"></i> Event</span><span><i class="closed-dot"></i> Closed</span></div>
+                  <p id="customerCalendarNotice" class="customer-calendar-notice" role="status" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- SPECIAL REQUESTS GROUP -->
+          <div class="form-section">
+            <label for="specialRequests" class="section-heading-label">
+              <i class="fa-solid fa-utensils"></i> Special Requests
+            </label>
+
+            <div class="input-wrapper">
+              <textarea id="specialRequests" rows="3" placeholder="Allergies, anniversaries, window seating preferences..."></textarea>
+            </div>
+          </div>
+
+        </form>
+
+        <!-- RIGHT: ANNOUNCEMENTS / COMING UP -->
+        <aside class="summary-card announcements-card">
+          <div class="summary-header">
+            <div class="summary-badge"><i class="fa-regular fa-calendar-check"></i></div>
+            <h3>Announcements / Coming Up</h3>
+          </div>
+          <div class="summary-body">
+            <p id="announcementSelectionNotice" class="announcement-context" hidden></p>
+            <div id="customerAnnouncements" class="customer-announcements" aria-live="polite">
+              <p class="announcement-empty">Loading upcoming restaurant updates…</p>
+            </div>
+          </div>
+          <div class="summary-footer">
+            <button type="button" id="confirmReservationButton" class="btn btn-primary btn-block" disabled>
+              <i class="fa-solid fa-check"></i>
+              <span>Next: Pick Your Order</span>
+            </button>
+            <p class="terms-text"><i class="fa-solid fa-circle-info"></i> Event dates and restaurant closures are shown here and on the calendar.</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- PRE-ORDER STEP: displayed after the reservation details are valid. -->
+      <section id="orderStep" class="preorder-step" hidden aria-labelledby="preorderHeading">
+        <div class="preorder-step-heading">
+          <div>
+            <span class="hero-tag">STEP 2 OF 2</span>
+            <h2 id="preorderHeading">Pick Your Order</h2>
+            <p>Choose at least one dish for every guest. Your order total must cover the reservation fee.</p>
+          </div>
+          <button type="button" id="backToReservationButton" class="btn btn-secondary preorder-back-top">
+            <i class="fa-solid fa-arrow-left"></i> Back to reservation
+          </button>
+        </div>
+
+        <div class="preorder-layout">
+          <section class="preorder-menu-panel" aria-label="Available menu items">
+            <div id="preorderMenuMessage" class="preorder-message" role="status" aria-live="polite" hidden></div>
+            <div id="preorderMenu" class="preorder-menu-list">
+              <p class="preorder-menu-loading"><span class="skeleton skeleton-line medium"></span></p>
+            </div>
+          </section>
+
+          <aside class="summary-card preorder-summary" aria-label="Pre-order summary">
+            <div class="summary-header">
+              <div class="summary-badge"><i class="fa-solid fa-receipt"></i></div>
+              <h3>Order Summary</h3>
+            </div>
+            <div class="summary-body preorder-summary-body">
+              <div class="summary-item"><span class="summary-label">Guests</span><span class="summary-value" id="preorderGuests">—</span></div>
+              <div class="summary-item"><span class="summary-label">Date</span><span class="summary-value" id="preorderDate">—</span></div>
+              <div class="summary-item"><span class="summary-label">Time block</span><span class="summary-value" id="preorderBlock">—</span></div>
+              <div class="summary-item"><span class="summary-label">Exact time</span><span class="summary-value" id="preorderTime">—</span></div>
+              <div class="summary-item"><span class="summary-label">Seating</span><span class="summary-value" id="preorderSeating">—</span></div>
+              <div class="preorder-dish-progress" id="preorderDishProgress">0 / 0 dishes</div>
+              <div id="preorderSelectedItems" class="preorder-selected-items"><p class="preorder-empty">No dishes selected yet.</p></div>
+              <p id="preorderRuleMessage" class="preorder-rule-message" role="status" aria-live="polite">Choose at least one dish for every guest.</p>
+              <div class="preorder-totals">
+                <div><span>Order subtotal</span><strong id="preorderSubtotal" class="skeleton skeleton-text"></strong></div>
+                <div><span>Reservation fee</span><strong id="preorderFee">Calculating…</strong></div>
+                <div class="preorder-balance"><span>Remaining balance</span><strong id="preorderBalance">—</strong></div>
+              </div>
+            </div>
+            <div class="summary-footer preorder-summary-footer">
+              <button type="button" id="submitReservationOrderButton" class="btn btn-primary btn-block" disabled>
+                <i class="fa-solid fa-check"></i><span>Submit Reservation Request</span>
+              </button>
+              <p class="terms-text"><i class="fa-solid fa-shield-halved"></i> Your reservation is saved only after the payment is confirmed.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="bookingSummaryModal" class="booking-summary-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="bookingSummaryTitle">
+    <section class="booking-summary-modal">
+      <header><div><span class="hero-tag">BEFORE YOU ORDER</span><h2 id="bookingSummaryTitle">Booking Summary</h2></div><button type="button" id="bookingSummaryClose" aria-label="Close summary">&times;</button></header>
+      <div class="booking-summary-content">
+        <div><span>Date</span><strong id="bookingSummaryDate">—</strong></div>
+        <div><span>Time block & time</span><strong id="bookingSummaryTime">—</strong></div>
+        <div><span>Guests</span><strong id="bookingSummaryGuests">—</strong></div>
+        <div><span>Table type / capacity</span><strong id="bookingSummaryTable">—</strong></div>
+        <div><span>Contact name</span><strong id="bookingSummaryName">—</strong></div>
+        <div><span>Phone</span><strong id="bookingSummaryPhone">—</strong></div>
+        <div class="wide"><span>Email</span><strong id="bookingSummaryEmail">—</strong></div>
+      </div>
+      <footer><button type="button" id="bookingSummaryBack" class="btn btn-secondary">Back</button><button type="button" id="bookingSummaryConfirm" class="btn btn-primary">Confirm & Pick Your Order</button></footer>
+    </section>
+  </div>
+
+  <script type="module" src="./customer_reservation.ts"></script>
+  <script type="module" src="../shared/forkfulTableTools.js"></script>
+</body>
+</html>

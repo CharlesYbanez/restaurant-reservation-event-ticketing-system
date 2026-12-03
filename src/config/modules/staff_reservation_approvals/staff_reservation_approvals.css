@@ -1,0 +1,367 @@
+/* ROOT VARIABLES (COLOR PALETTE) */
+:root {
+  --bg-dark: #3a0007;
+  --bg-cream: #efe9db;
+  --card-bg: #ffffff;
+  --panel-bg: #f9f7f2;
+  --burgundy: #5c0601;
+  --burgundy-hover: #420400;
+  --border-color: #d1c8b8;
+  --accent-gold: #C5A059;
+  
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-dark);
+  color: #2b2523;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOP NAVIGATION BAR */
+.top-nav {
+  background-color: var(--burgundy);
+  color: #ffffff;
+  padding: 0.8rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.logo-circle {
+  width: 44px;
+  height: 44px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--accent-gold);
+}
+
+.logo-circle span {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--burgundy);
+  font-style: italic;
+  text-transform: lowercase;
+}
+
+.brand-title {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* NAV ICONS */
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 1.35rem;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  position: relative;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.nav-btn.active {
+  color: #ffd7a8;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 20%;
+  width: 60%;
+  height: 3px;
+  background-color: #ffd7a8;
+  border-radius: 2px;
+}
+
+/* MAIN CONTAINER (Synced with staff_seating_chart.css dimensions) */
+.main-container {
+  background-color: var(--bg-cream);
+  flex: 1;
+  margin: 1.5rem auto;
+  width: 94%;
+  max-width: 1280px;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: #8b5e45;
+  margin: 0 0 8px;
+}
+
+.page-heading h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: #3b070b;
+  margin: 0;
+}
+
+.page-heading p:not(.eyebrow) {
+  color: #756963;
+  margin: 8px 0 0;
+}
+
+.filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: #fffaf4;
+  padding: 18px;
+  border: 1px solid #e7d9ca;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+.filters label {
+  display: grid;
+  gap: 6px;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.filters input, 
+.filters select {
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #d9c9bc;
+  border-radius: 8px;
+  background: white;
+  color: #302725;
+  font: inherit;
+}
+
+.filters button, 
+.action-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 16px;
+  background: #4a0c12;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filters button:disabled, 
+.action-button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+#pageNotice {
+  min-height: 22px;
+  color: #6d1820;
+  font-size: .9rem;
+}
+
+.request-list {
+  display: grid;
+  gap: 14px;
+}
+
+.request-card {
+  background: #fffaf4;
+  border: 1px solid #e7d9ca;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 6px 18px #3b070b0a;
+}
+
+.request-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.request-top h2 {
+  font-size: 1.08rem;
+  margin: 0 0 5px;
+  color: #3b070b;
+}
+
+.muted {
+  color: #786e68;
+  font-size: .86rem;
+}
+
+.status {
+  display: inline-block;
+  border-radius: 99px;
+  padding: 5px 10px;
+  background: #f2e6ce;
+  color: #775317;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status.approved { background: #dff2e5; color: #17643b; }
+.status.rejected, .status.cancelled { background: #f8dfdf; color: #922b2b; }
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.detail {
+  background: #f8f0e7;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.detail strong {
+  display: block;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #81716a;
+  margin-bottom: 5px;
+}
+
+.detail span {
+  overflow-wrap: anywhere;
+}
+
+.special {
+  margin: 0;
+  color: #554944;
+  white-space: pre-wrap;
+}
+
+.reason {
+  width: 100%;
+  margin-top: 12px;
+  min-height: 72px;
+  padding: 10px;
+  border: 1px solid #d9c9bc;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.action-button.reject {
+  background: #eee0d8;
+  color: #6a171d;
+}
+
+.empty-state {
+  padding: 28px;
+  text-align: center;
+  background: #fffaf4;
+  border-radius: 12px;
+  color: #756963;
+}
+
+@media(max-width: 768px) {
+  .main-container { width: 95%; padding: 1.25rem; }
+  .page-heading { display: block; }
+  .details { grid-template-columns: 1fr 1fr; }
+  .request-top { align-items: flex-start; }
+  .actions { flex-direction: column; }
+  .action-button { width: 100%; }
+}
+
+@media(max-width: 420px) {
+  .details { grid-template-columns: 1fr; }
+}
+
+/* FORKFUL: display the linked reservation downpayment and payment reference. */
+.payment-proof{display:flex;flex-direction:column;gap:3px;margin:12px 0;padding:10px 12px;border:1px solid #c9e7d0;background:#eaf6ed;border-radius:9px;color:#276b43;font-size:12px;line-height:1.45}
+.payment-proof strong{font-size:10px;letter-spacing:.6px}.payment-proof b{color:#174f31;overflow-wrap:anywhere}.payment-proof-missing{background:#fbf4e9;border-color:#ead8b9;color:#85652d}
+
+
+/* FORKFUL: Reservation rejection confirmation modal. */
+.reject-modal-overlay[hidden]{display:none!important}
+.reject-modal-overlay{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(25,8,8,.68);backdrop-filter:blur(4px)}
+.reject-modal-card{position:relative;width:min(100%,520px);max-height:92vh;overflow-y:auto;padding:30px;background:#fffdfa;border:1px solid #eadbd1;border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.28);color:#351414}
+.reject-modal-close{position:absolute;top:12px;right:16px;border:0;background:transparent;color:#806d68;font-size:27px;line-height:1;cursor:pointer}
+.reject-modal-eyebrow{margin:0 0 7px;color:#9a6a4c;font-size:10px;font-weight:800;letter-spacing:1.6px}
+.reject-modal-card h2{margin:4px 28px 8px 0;color:#351414;font-family:var(--font-heading);font-size:26px}
+.reject-modal-copy{margin:0 0 15px;color:#776964;font-size:13px;line-height:1.55}
+.reject-modal-details{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.reject-modal-detail{min-width:0;padding:10px 12px;border:1px solid #eee2db;border-radius:9px;background:#f8f2ec}
+.reject-modal-detail span{display:block;margin-bottom:4px;color:#8b786e;font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.reject-modal-detail strong{display:block;color:#47332d;font-size:12px;overflow-wrap:anywhere}
+.reject-refund-reminder{display:flex;align-items:flex-start;gap:10px;margin:15px 0;padding:12px;border:1px solid #f2c9c4;border-radius:10px;background:#fff1ef;color:#93413c;font-size:12px;line-height:1.55}
+.reject-refund-reminder i{margin-top:2px;color:#9b2525}
+.reject-modal-message{min-height:18px;margin:8px 0;color:#b42318;font-size:12px}
+.reject-modal-actions{display:flex;gap:10px;margin-top:12px}
+.reject-modal-actions button{flex:1;min-height:44px;padding:11px 16px;border-radius:30px;font:700 13px var(--font-sans);cursor:pointer;transition:background .2s,opacity .2s}
+.reject-cancel-button{border:1px solid #dfd1c9;background:#fff;color:#725e57}
+.reject-cancel-button:hover:not(:disabled){background:#f8f2ec}
+.reject-confirm-button{border:0;background:#761616;color:#fff}
+.reject-confirm-button:hover:not(:disabled){background:#5d1010}
+.reject-modal-actions button:disabled{opacity:.6;cursor:wait}
+@media(max-width:480px){.reject-modal-card{padding:26px 19px}.reject-modal-details{grid-template-columns:1fr}.reject-modal-actions{flex-direction:column-reverse}.reject-modal-actions button{width:100%}}
+.payment-proof-refunded{border-color:#f0c4c4;background:#fff0f0;color:#922b2b}.payment-proof-refunded b{color:#7f2020}
+
+/* FORKFUL: Keep the disabled approval button visibly disabled while allowing its wrapper to show the reason modal. */
+.past-approve-wrap { display: inline-flex; }
+.past-approve-wrap button:disabled { pointer-events: none; opacity: .48; cursor: not-allowed; }

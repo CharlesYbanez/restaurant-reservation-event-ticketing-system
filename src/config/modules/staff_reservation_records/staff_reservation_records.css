@@ -1,0 +1,73 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #3a0007; color: #282321; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.staff-records-container { width: min(1450px, 95%); margin: 1.5rem auto; padding: 1.5rem; border-radius: 15px; background: var(--staff-log-cream, #f8f3eb); }
+.staff-records-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.staff-records-heading h1 { margin: 0; color: var(--burgundy, #4a0e0e); font-size: 1.7rem; }
+.staff-records-heading p { margin: .35rem 0 0; color: #786d64; }
+.staff-records-heading button, .records-search-row button { border: 0; border-radius: 8px; padding: .65rem .9rem; background: var(--burgundy, #4a0e0e); color: #fff; font-weight: 700; }
+.staff-records-card { padding: 1.1rem; border: 1px solid var(--border-color, #e7dfd4); border-radius: 12px; background: #fff; }
+.records-search-row { display: flex; gap: .6rem; margin-bottom: .75rem; }
+.records-search-row input { width: 100%; min-width: 0; padding: .7rem .8rem; border: 1px solid var(--border-color, #e7dfd4); border-radius: 8px; }
+.records-message { color: #786d64; font-size: .88rem; }
+.records-table { width: 100%; border-collapse: collapse; background: #fff; }
+.records-table th, .records-table td { padding: .75rem .65rem; border-bottom: 1px solid #eee8e1; text-align: left; white-space: nowrap; font-size: .86rem; }
+.records-table th { position: sticky; top: 0; z-index: 1; background: #f5f0e8; color: #4a0e0e; }
+.records-table td { color: #403832; }
+.records-table td button { border: 0; border-radius: 7px; background: var(--burgundy, #4a0e0e); color: #fff; padding: .35rem .7rem; font-weight: 700; }
+.status-badge { display: inline-block; border-radius: 20px; padding: .25rem .6rem; background: #eee; color: #333; font-size: .75rem; font-weight: 800; text-transform: capitalize; }
+.status-pending { background: #fff0d3; color: #855700; }.status-approved { background: #e7f4e8; color: #236b32; }.status-rejected, .status-cancelled { background: #fae9e7; color: #9b3026; }.status-done { background: #e7edf7; color: #345478; }
+.staff-record-modal[hidden] { display: none; }
+.staff-record-modal { position: fixed; inset: 0; z-index: 1500; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(0,0,0,.6); }
+.staff-record-modal-box { width: min(1000px, 100%); max-height: 90vh; overflow: auto; padding: 1rem; border-radius: 14px; background: #fff; }
+.staff-record-modal-box header, .staff-record-modal-box footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.staff-record-modal-box header h3 { margin: 0; color: var(--burgundy, #4a0e0e); }.staff-record-modal-box header button { border: 0; background: none; font-size: 1.8rem; }
+.staff-record-modal-body { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .6rem; padding: 1rem 0; }
+.staff-record-modal-body .record-detail { padding: .65rem; border: 1px solid #eee5db; border-radius: 8px; overflow-wrap: anywhere; }
+.staff-record-modal-body .record-detail small { display: block; color: #82766c; }.staff-record-modal-body .record-detail strong { display: block; color: #3e302a; }.staff-record-modal-body .record-wide { grid-column: 1 / -1; }
+.staff-record-modal-box footer { justify-content: flex-end; }.staff-record-modal-box footer button { border: 0; border-radius: 8px; background: var(--burgundy, #4a0e0e); color: #fff; padding: .55rem 1rem; }
+@media (max-width: 760px) { .staff-records-container { padding: 1rem; }.staff-records-heading { align-items: flex-start; flex-direction: column; }.staff-record-modal-body { grid-template-columns: 1fr; }.staff-record-modal-body .record-wide { grid-column: auto; } }
+
+/* FORKFUL: Consistent staff/admin navigation styling */
+header.navbar,
+header.top-nav {
+  width: 100%; min-height: 72px; padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
+  background: #4a0e0e; color: #fff; box-shadow: 0 4px 14px rgba(35, 8, 8, 0.18);
+  position: sticky; top: 0; z-index: 1000;
+}
+header.navbar .logo-container, header.top-nav .brand {
+  display: flex; align-items: center; gap: 0.75rem; min-width: 0;
+}
+header.navbar .logo-badge, header.top-nav .logo-circle {
+  width: 44px; height: 44px; min-width: 44px; border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: #fff; background: rgba(255,255,255,.10);
+  font-family: 'Playfair Display', Georgia, serif; font-size: 0.72rem; font-weight: 700;
+}
+header.navbar .logo-badge small { display: none; }
+header.navbar .brand-title, header.top-nav .brand-title {
+  margin: 0; color: #fff; font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.55rem; font-weight: 700; letter-spacing: .2px;
+}
+header.navbar .nav-icons, header.top-nav .nav-icons {
+  display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .55rem;
+}
+header.navbar .nav-btn, header.top-nav .nav-btn {
+  width: 42px; height: 42px; padding: 0; border: 1px solid transparent; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.88); background: transparent; font-size: 1.05rem;
+  text-decoration: none; cursor: pointer; transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+header.navbar .nav-btn:hover, header.top-nav .nav-btn:hover,
+header.navbar .nav-btn.active, header.top-nav .nav-btn.active {
+  color: #4a0e0e; background: #f7ebd9; transform: translateY(-1px);
+}
+header.navbar .nav-btn:focus-visible, header.top-nav .nav-btn:focus-visible {
+  outline: 2px solid #f7ebd9; outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  header.navbar, header.top-nav { padding: .65rem .85rem; gap: .5rem; }
+  header.navbar .brand-title, header.top-nav .brand-title { font-size: 1.25rem; }
+  header.navbar .nav-icons, header.top-nav .nav-icons { gap: .15rem; }
+  header.navbar .nav-btn, header.top-nav .nav-btn { width: 36px; height: 36px; font-size: .95rem; }
+}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forkful Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./admin_dashboard.css">
+    <link rel="stylesheet" href="../shared/theme.css">
+    <link rel="stylesheet" href="../shared/forkfulNav.css">
+    <link rel="stylesheet" href="../shared/forkfulSkeleton.css">
+    <link rel="stylesheet" href="../shared/forkfulTables.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <div class="logo-circle"><img class="forkful-logo-mark" src="/forkful-logo.svg" alt="Forkful Pasta Bar logo"></div>
+            <div class="brand-text"><span class="brand-title">Forkful</span><span class="brand-subtitle">PASTA BAR</span></div>
+        </div>
+        <nav class="nav-icons" aria-label="Admin navigation">
+            <a href="../admin_dashboard/admin_dashboard.html" class="nav-btn" title="Home" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+            <a href="../admin_reservation_approvals/admin_reservation_approvals.html" class="nav-btn" title="Reservation Approval Requests" aria-label="Reservation Approval Requests"><i class="fa-solid fa-clipboard-check"></i><span class="nav-count-badge" id="pendingApprovalsNavBadge" hidden></span></a>
+            <a href="../admin_manage_employees/admin_manage_employees.html" class="nav-btn" title="Employees" aria-label="Employees"><i class="fa-solid fa-users-gear"></i></a>
+            <a href="../admin_manage_tickets/admin_manage_tickets.html" class="nav-btn" title="Events and Tickets" aria-label="Events and Tickets"><i class="fa-solid fa-ticket"></i></a>
+            <a href="../admin_manage_content/admin_manage_content.html" class="nav-btn" title="Landing Page & Menu" aria-label="Landing Page and Menu"><i class="fa-solid fa-images"></i></a>
+            <a href="../admin_reports/admin_reports.html" class="nav-btn" title="Reports" aria-label="Reports"><i class="fa-solid fa-chart-line"></i></a>
+            <a href="../admin_activity_log/admin_activity_log.html" class="nav-btn" title="Activity Log" aria-label="Activity Log"><i class="fa-solid fa-clock-rotate-left"></i></a>
+            <a href="../admin_profile/admin_profile.html" class="nav-btn" title="Profile" aria-label="Profile"><i class="fa-solid fa-circle-user"></i></a>
+        </nav>
+    </header>
+
+    <main class="container-fluid dashboard-wrapper">
+        <div class="dashboard-card">
+            <div class="dashboard-heading-row">
+                <div>
+                    <h2 class="dashboard-title">Admin Dashboard</h2>
+                    <p id="dashboardLoadMessage" class="dashboard-load-message" role="status" aria-live="polite">Loading live Supabase data…</p>
+                </div>
+            </div>
+
+            <section class="dashboard-kpi-section" aria-label="Key performance indicators">
+                <div class="dashboard-grid">
+                    <article class="stat-card clickable" onclick="openModal('total_reservations')">
+                        <div class="card-header">
+                            <h3>TOTAL RESERVATIONS</h3>
+                        </div>
+                        <div class="card-body">
+                            <span class="stat-number skeleton skeleton-text" id="totalReservationsValue"></span>
+                            <div class="sparkline-container">
+                                <svg viewBox="0 0 300 60" class="sparkline-svg" aria-hidden="true">
+                  <defs><linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#3B070B" stop-opacity="0.3"/><stop offset="100%" stop-color="#3B070B" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M0,45 Q20,25 40,38 T80,30 T120,40 T160,20 T200,28 T240,15 T280,22 L300,10 L300,60 L0,60 Z" fill="url(#grad1)"/>
+                  <path d="M0,45 Q20,25 40,38 T80,30 T120,40 T160,20 T200,28 T240,15 T280,22 L300,10" fill="none" stroke="#3B070B" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                            </div>
+                        </div>
+                        <div class="card-footer-hint">Click to view details &rarr;</div>
+                    </article>
+
+                    <article class="stat-card clickable" onclick="openModal('event_registrations')">
+                        <div class="card-header">
+                            <h3>EVENT REGISTRATIONS</h3>
+                        </div>
+                        <div class="card-body">
+                            <span class="stat-number skeleton skeleton-text" id="eventRegistrationsValue"></span>
+                            <div class="sparkline-container">
+                                <svg viewBox="0 0 300 60" class="sparkline-svg" aria-hidden="true">
+                  <defs><linearGradient id="grad2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#3B070B" stop-opacity="0.3"/><stop offset="100%" stop-color="#3B070B" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M0,50 Q25,45 50,35 T100,42 T150,25 T200,32 T250,18 L300,12 L300,60 L0,60 Z" fill="url(#grad2)"/>
+                  <path d="M0,50 Q25,45 50,35 T100,42 T150,25 T200,32 T250,18 L300,12" fill="none" stroke="#3B070B" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                            </div>
+                        </div>
+                        <div class="card-footer-hint">Click to view details &rarr;</div>
+                    </article>
+
+                    <article class="stat-card payment-total-card clickable" onclick="openModal('payment_history')">
+                        <div class="card-header">
+                            <h3>TOTAL PAYMENTS COLLECTED</h3>
+                        </div>
+                        <div class="card-body"><span class="stat-number skeleton skeleton-text" id="totalPaymentsCollected"></span>
+                            <div class="sparkline-container"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i></div>
+                        </div>
+                        <div class="card-footer-hint">Paid payments only · Click to view details &rarr;</div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="metric-filter-panel" aria-label="Global dashboard filters">
+                <label class="filter-control" for="metricPeriodFilter">Date range
+          <select id="metricPeriodFilter">
+            <option value="today">Today</option>
+            <option value="7days" selected>Last 7 days</option>
+            <option value="30days">Last 30 days</option>
+            <option value="month">This month</option>
+            <option value="year">This year</option>
+            <option value="custom">Custom date range</option>
+          </select>
+        </label>
+                <div id="metricCustomDates" class="metric-custom-dates" hidden>
+                    <label class="filter-control" for="metricStartDate">From<input type="date" id="metricStartDate"></label>
+                    <label class="filter-control" for="metricEndDate">To<input type="date" id="metricEndDate"></label>
+                </div>
+                <label class="filter-control" for="metricGranularityFilter">Chart grouping
+          <select id="metricGranularityFilter"><option value="daily" selected>Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
+        </label>
+                <div class="filter-divider" aria-hidden="true"></div>
+                <label class="filter-control" for="reservationStatusFilter">Reservation status
+          <select id="reservationStatusFilter"><option value="all">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="cancelled">Cancelled</option><option value="done">Done</option><option value="no_show">No Show</option></select>
+        </label>
+                <label class="filter-control" for="registrationStatusFilter">Registration status
+          <select id="registrationStatusFilter"><option value="all">All statuses</option><option value="upcoming">Upcoming</option><option value="done">Done</option><option value="cancelled">Cancelled</option></select>
+        </label>
+                <label class="filter-control" for="registrationPaymentStatusFilter">Registration payment
+          <select id="registrationPaymentStatusFilter"><option value="all">All payment statuses</option><option value="unpaid">Unpaid</option><option value="pending">Pending</option><option value="paid">Paid</option><option value="refunded">Refunded</option></select>
+        </label>
+            </section>
+
+            <section class="trends-section" aria-labelledby="trendsHeading">
+                <div class="section-heading-row">
+                    <div>
+                        <h3 id="trendsHeading">Trends</h3>
+                        <p>Live activity grouped by the selected date range and chart grouping.</p>
+                    </div>
+                    <span id="trendsRangeLabel" class="trends-range-label"></span>
+                </div>
+                <div class="charts-grid">
+                    <article class="chart-card">
+                        <div class="chart-card-heading">
+                            <h4>Reservations over time</h4>
+                            <p>Total requests and status breakdown</p>
+                        </div>
+                        <div class="chart-canvas-wrap"><canvas id="reservationsTrendChart" aria-label="Reservations over time line chart" role="img"></canvas>
+                            <p class="chart-state" id="reservationsTrendState">Loading…</p>
+                        </div>
+                    </article>
+                    <article class="chart-card">
+                        <div class="chart-card-heading">
+                            <h4>Revenue collected</h4>
+                            <p>Successful payments only</p>
+                        </div>
+                        <div class="chart-canvas-wrap"><canvas id="revenueTrendChart" aria-label="Revenue collected line chart" role="img"></canvas>
+                            <p class="chart-state" id="revenueTrendState">Loading…</p>
+                        </div>
+                    </article>
+                    <article class="chart-card">
+                        <div class="chart-card-heading">
+                            <h4>Event registrations</h4>
+                            <p>Registration activity over time</p>
+                        </div>
+                        <div class="chart-canvas-wrap"><canvas id="registrationsTrendChart" aria-label="Event registrations line chart" role="img"></canvas>
+                            <p class="chart-state" id="registrationsTrendState">Loading…</p>
+                        </div>
+                    </article>
+                    <article class="chart-card">
+                        <div class="chart-card-heading">
+                            <h4>Guests / covers</h4>
+                            <p>Guests from approved reservations</p>
+                        </div>
+                        <div class="chart-canvas-wrap"><canvas id="coversTrendChart" aria-label="Approved reservation guest count line chart" role="img"></canvas>
+                            <p class="chart-state" id="coversTrendState">Loading…</p>
+                        </div>
+                    </article>
+                    <article class="chart-card">
+                        <div class="chart-card-heading">
+                            <h4>New customers</h4>
+                            <p>New customer accounts created</p>
+                        </div>
+                        <div class="chart-canvas-wrap"><canvas id="customersTrendChart" aria-label="New customer accounts line chart" role="img"></canvas>
+                            <p class="chart-state" id="customersTrendState">Loading…</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="activity-section" aria-labelledby="activityHeading">
+                <article class="activity-card clickable" onclick="window.location.href='../admin_activity_log/admin_activity_log.html'">
+                    <div class="card-header">
+                        <h3 id="activityHeading">RECENT ACTIVITY FEED</h3>
+                    </div>
+                    <div class="activity-list" aria-busy="true">
+                        <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+                        <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span></article>
+                        <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line short"></span></article>
+                    </div>
+                    <div class="card-footer-hint">Click to view full activity log &rarr;</div>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <div id="dataModal" class="modal-backdrop" data-forkful-table-search="external">
+        <div class="modal-box">
+            <header class="modal-header">
+                <h3 id="modalTitle">Modal Title</h3><button class="modal-close-btn" onclick="closeModal()" aria-label="Close">&times;</button></header>
+            <div class="modal-search-row"><input type="search" id="modalSearchInput" placeholder="Search records in this table…" aria-label="Search modal records"></div>
+            <div class="modal-body" id="modalBody">
+                <div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading database records...</div>
+            </div>
+            <footer class="modal-footer"><button class="btn-secondary" onclick="closeModal()">Close</button></footer>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script type="module" src="./admin_dashboard.js"></script>
+    <script type="module" src="../shared/adminApprovalBadge.ts"></script>
+    <script type="module" src="../shared/forkfulTableTools.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forkful - Explore Events</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="./customer_explore_events.css">
+  <link rel="stylesheet" href="../shared/forkfulPayment.css">
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/forkfulSkeleton.css">
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="logo-circle">
+          <img class="forkful-logo-mark" src="/forkful-logo.svg" alt="Forkful Pasta Bar logo">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Forkful</span>
+          <span class="brand-subtitle">PASTA BAR</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="../customer_dashboard/customer_dashboard.html" class="nav-item" title="Dashboard">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        </a>
+        <a href="../customer_reservation/customer_reservation.html" class="nav-item" title="Reservations">
+          <i class="fa-solid fa-utensils"></i>
+          <span>Reserve</span>
+        </a>
+        <a href="../customer_explore_events/customer_explore_events.html" class="nav-item active" title="Events">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>Events</span>
+        </a>
+        <a href="../customer_manage_event/customer_manage_event.html" class="nav-item" title="Manage Reservations">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>Manage Reservations</span>
+        </a>
+        <a href="../customer_manage_account/customer_manage_account.html" class="nav-item profile-badge" title="Profile">
+          <i class="fa-regular fa-user"></i>
+          <span>Account</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container-fluid events-wrapper">
+    <div class="events-card">
+
+      <!-- PAGE HEADER & FILTERS -->
+      <div class="page-header">
+        <div class="header-title-group">
+          <h1 class="page-title">Upcoming Events & Workshops</h1>
+          <p class="page-subtitle">Join us for exclusive pasta making, competitions, and special tasting nights.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <span class="filter-label">Filter Date:</span>
+            <div class="tab-group">
+              <button class="tab-btn active" data-filter="all">All</button>
+              <button class="tab-btn" data-filter="today">Today</button>
+              <button class="tab-btn" data-filter="this-week">This Week</button>
+            </div>
+          </div>
+
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search event name...">
+          </div>
+        </div>
+      </div>
+
+      <!-- EVENTS GRID CONTAINER -->
+      <div class="events-grid" id="eventsGrid" aria-busy="true">
+        <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+        <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+        <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag">Registration</span>
+          <h3 id="modalEventTitle">Event Registration</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-booking><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-info-box">
+          <div><i class="fa-regular fa-clock"></i> <span id="modalEventTime">-</span></div>
+          <div><i class="fa-solid fa-ticket"></i> Price: <strong id="modalEventPrice">-</strong></div>
+        </div>
+        
+        <div class="input-group">
+          <label for="ticketTypeId">Ticket Type</label>
+          <select id="ticketTypeId" required>
+            <option value="">Loading ticket types…</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="ticketQty">Number of Tickets</label>
+          <select id="ticketQty">
+            <option value="1">1 Ticket</option>
+            <option value="2" selected>2 Tickets</option>
+            <option value="3">3 Tickets</option>
+            <option value="4">4 Tickets</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-block" id="confirmEventBookingButton">Confirm Event Ticket</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./customer_explore_events.ts"></script>
+</body>
+</html>

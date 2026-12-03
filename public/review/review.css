@@ -1,0 +1,65 @@
+/* Standalone review page additions; dashboard styles, classes and palette are reused. */
+.review-page-wrapper { padding-top: 2rem; }
+.review-page-card { max-width: 860px; gap: 1.35rem; }
+.review-welcome-banner { min-height: 180px; }
+.review-welcome-banner .user-title { color: var(--color-burgundy-dark); font-family: var(--font-serif); }
+.review-banner-icon {
+  display: grid; place-items: center; flex: 0 0 118px; width: 118px; height: 118px;
+  border: 1px solid rgba(122, 28, 28, .12); border-radius: 50%;
+  color: var(--color-burgundy-main); background: rgba(255,255,255,.48); font-size: 3.2rem;
+}
+.review-form-card {
+  padding: clamp(1.15rem, 3vw, 2rem); border: 1px solid rgba(122, 28, 28, .1);
+  border-radius: var(--radius-md); background: var(--color-cream-card); box-shadow: var(--shadow-sm);
+}
+.review-form-heading { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.45rem; }
+.review-form-heading .stat-icon-wrapper { flex: 0 0 48px; width: 48px; height: 48px; }
+.review-form-heading h2 { color: var(--color-burgundy-dark); font-family: var(--font-serif); font-size: 1.5rem; }
+.review-form-heading p { margin: .2rem 0 0; color: var(--color-text-muted); font-size: .88rem; }
+.review-field { display: flex; flex-direction: column; gap: .45rem; margin: 0 0 1.15rem; color: var(--color-text-main); font-size: .9rem; font-weight: 700; }
+.review-field > span, .rating-field legend { color: var(--color-burgundy-dark); }
+.review-field input, .review-field textarea {
+  width: 100%; padding: .8rem .9rem; border: 1px solid #ded4c8; border-radius: 10px;
+  color: var(--color-text-main); background: #fff; font: inherit; font-weight: 400;
+}
+.review-field textarea { min-height: 130px; resize: vertical; }
+.review-field input:focus, .review-field textarea:focus { outline: none; border-color: var(--color-burgundy-main); box-shadow: 0 0 0 3px rgba(122,28,28,.1); }
+.rating-field { padding: 0; border: 0; }
+.rating-field legend { margin-bottom: .55rem; font-size: .9rem; font-weight: 700; }
+.review-star-choices { display: flex; align-items: center; gap: .35rem; }
+.review-star-choice {
+  position: relative; display: inline-flex; align-items: center; gap: .2rem; cursor: pointer;
+  padding: .35rem .5rem; border: 1px solid #e3d8c9; border-radius: 9px;
+  color: #b6a99a; background: #fff; transition: var(--transition);
+}
+.review-star-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.review-star-choice span { color: #b6a99a; font-size: 1.55rem; line-height: 1; }
+.review-star-choice small { font-size: .68rem; color: var(--color-text-muted); }
+.review-star-choice.is-active { border-color: rgba(122,28,28,.35); background: #f5eadb; }
+.review-star-choice.is-active span { color: #b18434; }
+.review-star-choice:focus-within { outline: 2px solid var(--color-burgundy-main); outline-offset: 2px; }
+.review-field-help { color: var(--color-text-muted); font-size: .75rem; font-weight: 500; text-align: right; }
+.review-submit-button { width: 100%; min-height: 48px; justify-content: center; gap: .6rem; }
+.review-submit-button:disabled { opacity: .65; cursor: wait; }
+.review-status { display: none; margin: 0 0 1rem; padding: .7rem .85rem; border-radius: 9px; font-size: .84rem; }
+.review-status.is-visible { display: block; }
+.review-status.is-error { color: #812b32; border: 1px solid #e6c8c8; background: #fbefef; }
+.review-status.is-success { color: #27613b; border: 1px solid #c8dfce; background: #edf6ef; }
+.review-honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+.review-thank-you { padding: 1rem .5rem .3rem; text-align: center; }
+.review-thank-you[hidden] { display: none; }
+.review-thank-you-icon { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto .9rem; border-radius: 50%; color: #27613b; background: #e5f1e8; font-size: 1.8rem; }
+.review-thank-you h2 { margin-bottom: .4rem; color: var(--color-burgundy-dark); font-family: var(--font-serif); }
+.review-thank-you p { max-width: 540px; margin: 0 auto 1.2rem; color: var(--color-text-muted); }
+.review-page-note { display: flex; justify-content: center; align-items: center; gap: .45rem; color: var(--color-text-muted); font-size: .78rem; }
+.review-page-note i { color: var(--color-burgundy-main); }
+@media (max-width: 640px) {
+  .review-page-wrapper { padding: 1rem .75rem; }
+  .review-page-card { padding: 1rem; }
+  .review-welcome-banner { flex-direction: column; text-align: center; padding: 1.25rem; }
+  .review-welcome-banner .user-greeting-badge { margin-inline: auto; }
+  .review-banner-icon { width: 76px; height: 76px; flex-basis: 76px; font-size: 2rem; }
+  .review-form-heading h2 { font-size: 1.25rem; }
+  .review-star-choices { gap: .25rem; }
+  .review-star-choice { padding: .3rem .4rem; }
+}

@@ -1,0 +1,47 @@
+/* FORKFUL: Shared mock-payment modal styles used by customer reservation and event checkout. */
+.forkful-payment-overlay{position:fixed;inset:0;z-index:20000;background:rgba(35,15,15,.62);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fkFade .18s ease}
+.forkful-payment-card{position:relative;background:#fffdfa;width:min(100%,430px);max-height:92vh;overflow:auto;border:1px solid #eadbd1;border-radius:18px;padding:26px;color:#351414;box-shadow:0 24px 80px #16070755;font-family:inherit}
+.forkful-payment-close{position:absolute;right:16px;top:12px;border:0;background:none;font-size:25px;cursor:pointer;color:#806d68}
+.forkful-payment-eyebrow{font-size:10px;letter-spacing:1.6px;font-weight:800;color:#9a6a4c;margin:0 0 7px}
+.forkful-payment-card h2{font-family:Georgia,serif;font-size:25px;margin:4px 28px 8px 0;color:#351414}
+.forkful-payment-copy{color:#776964;line-height:1.5;font-size:13px}
+.forkful-payment-label{display:block;font-size:11px;letter-spacing:.7px;font-weight:800;margin:17px 0 7px;color:#65514b}
+.forkful-payment-input{width:100%;padding:13px;border:1px solid #ddcec5;border-radius:9px;font-size:15px;box-sizing:border-box;background:#fff;color:#351414}
+.forkful-payment-hint{font-size:11px;color:#897b75;line-height:1.5}
+.forkful-payment-error{color:#b42318;min-height:17px;font-size:12px}
+.forkful-payment-primary,.forkful-payment-secondary{width:100%;padding:13px;border-radius:30px;font-weight:700;cursor:pointer;margin-top:9px}
+.forkful-payment-primary{border:0;background:#761616;color:#fff}
+.forkful-payment-primary:disabled{opacity:.65;cursor:wait}
+.forkful-payment-secondary{border:1px solid #dfd1c9;background:#fff;color:#725e57}
+.forkful-payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:9px 0 5px}
+.forkful-method{position:relative;display:flex;align-items:center;gap:9px;border:1px solid #dfd3cc;border-radius:12px;padding:12px 10px;cursor:pointer;background:#fff;transition:.15s}
+.forkful-method:has(input:checked){border:2px solid #8a3333;background:#fff9f6;box-shadow:0 0 0 2px #8a333315}
+.forkful-method input{accent-color:#791919;width:16px;height:16px;margin:0}
+.forkful-brandmark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:white;font-weight:900;font-size:15px;flex:0 0 30px;box-shadow:inset 0 -3px 0 #0002}
+.forkful-brandmark.gcash{background:#0878df}.forkful-brandmark.maya{background:#16a66a}
+.forkful-method-name{font-size:13px;font-weight:800;color:#453632}
+.forkful-total{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid #eee2db;border-bottom:1px solid #eee2db;margin:14px 0;font-weight:700;gap:12px}
+.forkful-total strong{font-family:Georgia,serif;font-size:24px;color:#641616;white-space:nowrap}
+.forkful-policy{background:#fff1ef;border:1px solid #f2c9c4;border-radius:10px;padding:12px;color:#9b4540;font-size:11px;line-height:1.5;margin:13px 0}
+.forkful-check{display:flex;gap:8px;align-items:flex-start;font-size:11px;line-height:1.5;color:#5f514c;margin:14px 0}
+.forkful-check input{margin-top:2px;accent-color:#761616;flex:0 0 auto}
+.forkful-order-summary{margin:15px 0 13px;padding:13px 14px;background:#f8f2ec;border:1px solid #eee2db;border-radius:10px}
+.forkful-order-summary-title{margin:0 0 9px;color:#8b7468;font-size:10px;letter-spacing:1.2px;font-weight:800}
+.forkful-order-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:5px 0;font-size:12px;line-height:1.45}
+.forkful-order-row span{color:#897b75;flex:0 0 78px}
+.forkful-order-row strong{color:#453632;text-align:right;overflow-wrap:anywhere}
+.forkful-loader{width:42px;height:42px;border:4px solid #eadbd1;border-top-color:#791919;border-radius:50%;animation:fkSpin .8s linear infinite;margin:22px auto 16px}
+.forkful-loading{text-align:center;padding:20px 4px}
+.forkful-loading h2{margin:0;font-size:23px}
+.forkful-loading p{font-size:13px;color:#766862;line-height:1.5}
+.forkful-success-icon{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin:8px auto 14px;background:#e5f5e9;color:#168044;font-size:30px;font-weight:900}
+.forkful-reference{background:#f7f0e9;border:1px dashed #c9a995;border-radius:10px;padding:12px;margin:14px 0;text-align:center}
+.forkful-reference span{display:block;font-size:10px;letter-spacing:1px;color:#8b7468;font-weight:800;margin-bottom:5px}
+.forkful-reference strong{font-size:14px;letter-spacing:.4px;overflow-wrap:anywhere;color:#5b2020}
+.forkful-success-details{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.forkful-success-details div{background:#f8f2ec;border-radius:8px;padding:9px}
+.forkful-success-details small{display:block;color:#8b786e;font-size:9px;text-transform:uppercase;font-weight:800}
+.forkful-success-details b{font-size:12px;color:#47332d}
+@keyframes fkSpin{to{transform:rotate(360deg)}}
+@keyframes fkFade{from{opacity:0}to{opacity:1}}
+@media(max-width:420px){.forkful-payment-card{padding:22px 18px}.forkful-payment-card h2{font-size:22px}.forkful-order-row span{flex-basis:68px}}

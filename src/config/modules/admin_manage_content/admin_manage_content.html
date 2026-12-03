@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forkful | Landing Page & Menu</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../admin_manage_tickets/admin_manage_tickets.css" />
+    <link rel="stylesheet" href="./admin_manage_content.css" />
+    <link rel="stylesheet" href="../shared/theme.css">
+    <link rel="stylesheet" href="../shared/forkfulNav.css">
+    <link rel="stylesheet" href="../shared/forkfulSkeleton.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <div class="logo-circle">
+                <img class="forkful-logo-mark" src="/forkful-logo.svg" alt="Forkful Pasta Bar logo">
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">Forkful</span>
+                <span class="brand-subtitle">PASTA BAR</span>
+            </div>
+        </div>
+
+        <nav class="nav-icons" aria-label="Admin navigation">
+            <a href="../admin_dashboard/admin_dashboard.html" class="nav-btn" title="Home" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+            <a href="../admin_reservation_approvals/admin_reservation_approvals.html" class="nav-btn" title="Reservation Approval Requests" aria-label="Reservation Approval Requests"><i class="fa-solid fa-clipboard-check"></i><span class="nav-count-badge" id="pendingApprovalsNavBadge" hidden></span></a>
+            <a href="../admin_manage_employees/admin_manage_employees.html" class="nav-btn" title="Employees" aria-label="Employees"><i class="fa-solid fa-users-gear"></i></a>
+            <a href="../admin_manage_tickets/admin_manage_tickets.html" class="nav-btn" title="Events and Tickets" aria-label="Events and Tickets"><i class="fa-solid fa-ticket"></i></a>
+            <a href="../admin_manage_content/admin_manage_content.html" class="nav-btn" title="Landing Page & Menu" aria-label="Landing Page and Menu"><i class="fa-solid fa-images"></i></a>
+            <a href="../admin_reports/admin_reports.html" class="nav-btn" title="Reports" aria-label="Reports"><i class="fa-solid fa-chart-line"></i></a>
+            <a href="../admin_activity_log/admin_activity_log.html" class="nav-btn" title="Activity Log" aria-label="Activity Log"><i class="fa-solid fa-clock-rotate-left"></i></a>
+            <a href="../admin_profile/admin_profile.html" class="nav-btn" title="Profile" aria-label="Profile"><i class="fa-solid fa-circle-user"></i></a>
+        </nav>
+    </header>
+
+    <main class="container-fluid page-wrap">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">WEBSITE CONTENT</p>
+                <h1>Landing Page & Menu</h1>
+                <p>Manage the featured hero media and the dishes displayed to customers.</p>
+            </div>
+            <span id="currentRole" class="role-pill">Checking role…</span>
+        </div>
+
+        <p id="pageMessage" class="status-message" role="status" aria-live="polite"></p>
+
+        <section class="panel content-panel">
+            <div class="section-head">
+                <div>
+                    <span class="section-icon"><i class="fa-solid fa-panorama"></i></span>
+                    <h2>Hero media</h2>
+                    <p>Upload an image, GIF, or video for the landing page. Only one item can be active.</p>
+                </div>
+            </div>
+
+            <form id="heroForm" class="content-form hero-upload-form">
+                <label class="field-label" for="heroFile">Choose media file</label>
+                <input id="heroFile" class="form-control" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" required />
+                <small class="field-help">Images/GIF: maximum 10 MB · Video: maximum 50 MB · MP4 or WebM</small>
+                <div id="heroPreview" class="hero-preview"> <i class="fa-regular fa-image"></i><span>Choose a file to preview it.</span></div>
+                <progress id="heroProgress" max="100" value="0"></progress>
+                <button class="btn btn-burgundy" type="submit"><i class="fa-solid fa-cloud-arrow-up"></i> Upload and activate</button>
+            </form>
+
+            <div class="subsection-heading">
+                <h3>Uploaded hero media</h3>
+                <span class="subsection-note">Select an item to make it active</span>
+            </div>
+            <div id="heroList" class="hero-list">
+                <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+                <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+            </div>
+        </section>
+
+        <section class="panel content-panel">
+            <div class="section-head">
+                <div>
+                    <span class="section-icon"><i class="fa-solid fa-pen-to-square"></i></span>
+                    <h2>Landing page text</h2>
+                    <p>Edit the hero wording and existing About section content. Leave a field as-is to keep the current wording.</p>
+                </div>
+            </div>
+            <form id="landingContentForm" class="content-form landing-content-form">
+                <section class="content-edit-group" aria-labelledby="heroEditHeading">
+                    <div class="content-edit-heading">
+                        <span>01</span>
+                        <div>
+                            <h3 id="heroEditHeading">Hero</h3>
+                            <p>The first section customers see at the top of the landing page.</p>
+                        </div>
+                    </div>
+                    <div class="dish-form-grid">
+                        <label class="content-field"><span>Hero title</span><input class="form-control" id="heroTitle" maxlength="120" required /><small>Appears as the main heading over the hero image/video.</small></label>
+                        <label class="content-field"><span>Hero script text</span><input class="form-control" id="heroScript" maxlength="160" required /><small>Appears directly below the main hero heading.</small></label>
+                    </div>
+                </section>
+
+                <section class="content-edit-group" aria-labelledby="aboutEditHeading">
+                    <div class="content-edit-heading">
+                        <span>02</span>
+                        <div>
+                            <h3 id="aboutEditHeading">About</h3>
+                            <p>The About Us heading, paragraphs, and two photo cards below the hero.</p>
+                        </div>
+                    </div>
+                    <div class="dish-form-grid">
+                        <label class="content-field"><span>About heading</span><input class="form-control" id="aboutHeading" maxlength="160" required /><small>Appears as the About section heading.</small></label>
+                        <label class="content-field"><span>About card 1 text</span><textarea class="form-control" id="aboutCard1" rows="2" maxlength="160" required></textarea><small>Appears as the caption on the first About photo card.</small></label>
+                        <label class="content-field field-full"><span>About paragraph 1</span><textarea class="form-control" id="aboutParagraph1" rows="3" required></textarea><small>Appears as the first paragraph beside the About photo cards.</small></label>
+                        <label class="content-field field-full"><span>About paragraph 2</span><textarea class="form-control" id="aboutParagraph2" rows="3" required></textarea><small>Appears as the second paragraph beside the About photo cards.</small></label>
+                        <label class="content-field"><span>About card 2 text</span><textarea class="form-control" id="aboutCard2" rows="2" maxlength="160" required></textarea><small>Appears as the caption on the second About photo card.</small></label>
+                        <div class="content-image-field">
+                            <label for="aboutCard1Image">About card 1 picture</label>
+                            <input class="form-control" id="aboutCard1Image" type="file" accept="image/jpeg,image/png,image/webp" />
+                            <small>Replaces the first photo in the About section. JPG, PNG, or WebP · Maximum 8 MB. Leave empty to keep the current image.</small>
+                            <div id="aboutCard1ImagePreview" class="about-image-preview">Using the default About photo.</div>
+                        </div>
+                        <div class="content-image-field">
+                            <label for="aboutCard2Image">About card 2 picture</label>
+                            <input class="form-control" id="aboutCard2Image" type="file" accept="image/jpeg,image/png,image/webp" />
+                            <small>Replaces the second photo in the About section. JPG, PNG, or WebP · Maximum 8 MB. Leave empty to keep the current image.</small>
+                            <div id="aboutCard2ImagePreview" class="about-image-preview">Using the default About photo.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <p class="content-order-note"><strong>03 · Menu</strong> is managed in the Menu Manager below. <strong>04 · Events</strong> are managed in Events &amp; Tickets.</p>
+                <button class="btn btn-burgundy" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save landing page content</button>
+            </form>
+        </section>
+
+        <section class="panel content-panel reviews-manager-panel">
+            <div class="section-head menu-section-head">
+                <div>
+                    <span class="section-icon"><i class="fa-solid fa-star"></i></span>
+                    <h2>Customer reviews</h2>
+                    <p>Review customer submissions and choose which reviews appear on the public landing page.</p>
+                </div>
+                <div class="menu-top-actions review-manager-top-actions">
+                    <span id="landingReviewCounter" class="review-card-counter">0 / 6 cards</span>
+                    <button id="openAddLandingReview" class="btn btn-burgundy" type="button">
+            <i class="fa-solid fa-plus"></i> Add card
+          </button>
+                </div>
+            </div>
+
+            <div class="review-manager-block">
+                <div class="review-manager-subheading">
+                    <div>
+                        <h3>Submitted customer reviews</h3>
+                        <p>Every review submitted through the public review page appears here.</p>
+                    </div>
+                </div>
+                <div id="customerReviewsList" class="customer-reviews-grid">
+                    <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+                    <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+                    <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+                </div>
+            </div>
+
+            <div class="review-manager-block landing-review-block">
+                <div class="review-manager-subheading">
+                    <div>
+                        <h3>Landing-page review cards</h3>
+                        <p>These are editable copies. Changes here do not alter the original customer review.</p>
+                    </div>
+                </div>
+                <div id="landingReviewsList" class="landing-reviews-grid">
+                    <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+                    <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel content-panel menu-panel">
+            <div class="section-head menu-section-head">
+                <div>
+                    <span class="section-icon"><i class="fa-solid fa-utensils"></i></span>
+                    <h2>Menu manager</h2>
+                    <p>Add, edit, organize, and manage the availability of customer menu items.</p>
+                </div>
+                <div class="menu-top-actions">
+                    <!-- [CHANGE] Opens the category manager (create + archive/restore). -->
+                    <button id="openAddCategory" class="btn btn-outline-burgundy" type="button">
+            <i class="fa-solid fa-folder-open"></i> Manage categories
+          </button>
+                    <button id="openAddDish" class="btn btn-burgundy" type="button">
+            <i class="fa-solid fa-plus"></i> Add menu item
+          </button>
+                </div>
+            </div>
+
+            <div class="menu-toolbar">
+                <div>
+                    <h3>Current menu items</h3>
+                    <p>Choose a category to filter the menu.</p>
+                </div>
+                <label class="filter-control">
+          <span>Category</span>
+          <select class="form-select" id="menuCategoryFilter">
+            <option value="all">All categories</option>
+          </select>
+        </label>
+            </div>
+
+            <div id="menuManagerGrid" class="manager-grid">
+                <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+                <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+                <article class="skeleton-card"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></article>
+            </div>
+        </section>
+    </main>
+
+    <!-- [CHANGE] Category manager reuses the existing native dialog styling. -->
+    <dialog id="categoryModal" class="forkful-dialog">
+        <div class="dialog-header">
+            <div><span class="dialog-kicker">MENU ORGANIZATION</span>
+                <h2>Manage categories</h2>
+            </div>
+            <button class="dialog-close" type="button" data-close="categoryModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="category-manager-body">
+            <p class="category-manager-help">Archive categories you no longer use. Existing menu items stay saved and keep their category name.</p>
+            <div id="categoryList" class="category-management-list" aria-live="polite">
+                <p class="category-management-empty">Loading categories…</p>
+            </div>
+            <form id="categoryForm" class="dialog-form category-add-form">
+                <h3>Add a category</h3>
+                <label for="categoryName">Category name</label>
+                <input class="form-control" id="categoryName" maxlength="60" placeholder="e.g. Red Sauce" required />
+                <div class="dialog-actions">
+                    <button class="btn btn-outline-secondary" type="button" data-close="categoryModal">Close</button>
+                    <button class="btn btn-burgundy" type="submit"><i class="fa-solid fa-folder-plus"></i> Add category</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- Add/edit menu item modal -->
+    <dialog id="dishModal" class="forkful-dialog dish-dialog">
+        <div class="dialog-header">
+            <div><span class="dialog-kicker">MENU MANAGEMENT</span>
+                <h2 id="dishModalTitle">Add menu item</h2>
+            </div>
+            <button class="dialog-close" type="button" data-close="dishModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="menuForm" class="dialog-form dish-form">
+            <input type="hidden" id="menuItemId" />
+            <div class="dish-form-grid">
+                <label>Dish name<input class="form-control" id="dishName" required maxlength="100" placeholder="Enter dish name" /></label>
+                <label>Category<select class="form-select" id="dishCategory" required></select></label>
+                <label>Price (₱)<input class="form-control" id="dishPrice" type="number" min="0" step="0.01" required placeholder="0.00" /></label>
+                <label>Sort order<input class="form-control" id="dishSort" type="number" min="0" step="1" value="0" /></label>
+                <label class="field-full">Description<textarea class="form-control" id="dishDescription" rows="3" placeholder="Describe this dish"></textarea></label>
+                <label class="field-full">Dish image <input class="form-control" id="dishImage" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+                <div id="dishPreview" class="dish-preview field-full"><img src="/forkful-image-fallback.svg" alt="Default pasta dish image preview"></div>
+            </div>
+            <div class="dialog-actions">
+                <button class="btn btn-outline-secondary" id="resetDish" type="button">Clear</button>
+                <button class="btn btn-outline-secondary" type="button" data-close="dishModal">Cancel</button>
+                <button class="btn btn-burgundy" id="saveDishButton" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save menu item</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Add/edit landing-page review card -->
+    <dialog id="landingReviewModal" class="forkful-dialog">
+        <div class="dialog-header">
+            <div><span class="dialog-kicker">LANDING PAGE REVIEWS</span>
+                <h2 id="landingReviewModalTitle">Add review card</h2>
+            </div>
+            <button class="dialog-close" type="button" data-close="landingReviewModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="landingReviewForm" class="dialog-form">
+            <input type="hidden" id="landingReviewCardId" />
+            <label class="content-field"><span>Reviewer name</span><input class="form-control" id="landingReviewerName" maxlength="100" required placeholder="Enter reviewer name" /></label>
+            <label class="content-field"><span>Star rating</span>
+        <select class="form-select" id="landingReviewerRating" required>
+          <option value="5">5 stars</option>
+          <option value="4">4 stars</option>
+          <option value="3">3 stars</option>
+          <option value="2">2 stars</option>
+          <option value="1">1 star</option>
+        </select>
+      </label>
+            <label class="content-field"><span>Comment</span><textarea class="form-control" id="landingReviewerComment" rows="4" maxlength="1000" required placeholder="Write the review shown on the landing page"></textarea><small>Maximum 1,000 characters.</small></label>
+            <div class="dialog-actions">
+                <button class="btn btn-outline-secondary" type="button" data-close="landingReviewModal">Cancel</button>
+                <button class="btn btn-burgundy" id="saveLandingReviewButton" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save review card</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Reusable confirmation modal -->
+    <dialog id="confirmModal" class="forkful-dialog compact-dialog">
+        <div class="dialog-header">
+            <div><span class="dialog-kicker">PLEASE CONFIRM</span>
+                <h2 id="confirmTitle">Confirm action</h2>
+            </div>
+            <button class="dialog-close" type="button" id="confirmClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="dialog-body">
+            <p id="confirmMessage">Are you sure you want to continue?</p>
+        </div>
+        <div class="dialog-actions">
+            <button class="btn btn-outline-secondary" type="button" id="confirmCancel">Cancel</button>
+            <button class="btn btn-burgundy" type="button" id="confirmProceed">Confirm</button>
+        </div>
+    </dialog>
+
+    <!-- Reusable success/error notification modal -->
+    <dialog id="noticeModal" class="forkful-dialog compact-dialog notice-dialog">
+        <div class="notice-icon" id="noticeIcon"><i class="fa-solid fa-circle-check"></i></div>
+        <h2 id="noticeTitle">Success</h2>
+        <p id="noticeMessage">Your changes have been saved.</p>
+        <div class="dialog-actions"><button class="btn btn-burgundy" type="button" id="noticeClose">Okay</button></div>
+    </dialog>
+
+    <script type="module" src="./admin_manage_content.ts"></script>
+    <script type="module" src="../shared/adminApprovalBadge.ts"></script>
+</body>
+
+</html>

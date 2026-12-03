@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forkful Staff Profile</title>
+  <!-- Google Fonts -->
+<!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheet -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="./staff_profile.css">
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/forkfulNav.css">
+  <link rel="stylesheet" href="../shared/forkfulSkeleton.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <div class="brand">
+      <div class="logo-circle">
+        <img class="forkful-logo-mark" src="/forkful-logo.svg" alt="Forkful Pasta Bar logo">
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">Forkful</span>
+        <span class="brand-subtitle">PASTA BAR</span>
+      </div>
+    </div>
+
+    <nav class="nav-icons">
+      <a href="../staff_dashboard/staff_dashboard.html" class="nav-btn" id="nav-home" title="Home / Dashboard">
+        <i class="fa-solid fa-house"></i>
+      </a>
+      <a href="../staff_seating_chart/staff_seating_chart.html" class="nav-btn" id="nav-seating" title="Seating Chart">
+        <i class="fa-solid fa-chair"></i>
+      </a>
+      <a href="../staff_reservation_approvals/staff_reservation_approvals.html" class="nav-btn" id="nav-approvals" title="Review Reservation Requests">
+        <i class="fa-solid fa-clipboard-check"></i>
+      </a>
+      <a href="../staff_reservation_records/staff_reservation_records.html" class="nav-btn" id="nav-records" title="Reservation Records"><i class="fa-solid fa-rectangle-list"></i></a>
+      <a href="../staff_reservation_logs/staff_reservation_logs.html" class="nav-btn" title="Reservation Request Logs"><i class="fa-solid fa-list-check"></i></a>
+      <a href="./staff_profile.html" class="nav-btn profile-btn active" id="nav-profile" title="Staff Profile">
+        <i class="fa-solid fa-circle-user"></i>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main App Wrapper -->
+  <main class="container-fluid app-container">
+
+    <!-- STAFF PROFILE VIEW -->
+    <section id="view-profile" class="view-section active">
+      <div class="card-box">
+        
+        <!-- Profile Header Banner -->
+        <div class="profile-header-banner">
+          <div class="profile-user-info">
+            <div class="profile-avatar"><img class="forkful-avatar-image" src="/forkful-avatar.svg" alt="Default profile avatar"></div>
+            <div class="profile-titles">
+              <div class="profile-name-row">
+                <h2 id="profile-display-name" class="skeleton skeleton-text"></h2>
+                <span class="role-badge skeleton skeleton-text" id="profile-role-badge"></span>
+              </div>
+              <p class="profile-id skeleton skeleton-text" id="profile-display-id"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Content Grid -->
+        <div class="profile-content-grid">
+          
+          <!-- Account Details Card -->
+          <div class="panel">
+            <div class="panel-header">
+              <i class="fa-solid fa-id-card panel-icon"></i>
+              <div>
+                <h2>Account Information</h2>
+                <p class="panel-sub">Details linked to your account.</p>
+              </div>
+            </div>
+            
+            <div class="info-list">
+              <div class="info-item">
+                <span class="info-label">Full Name</span>
+                <span class="info-value skeleton skeleton-text" id="profile-info-name"></span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Email Address</span>
+                <span class="info-value skeleton skeleton-text" id="profile-info-email"></span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Employee ID</span>
+                <span class="info-value skeleton skeleton-text" id="profile-info-id"></span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Contact No.</span>
+                <span class="info-value skeleton skeleton-text" id="profile-info-phone"></span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Role</span>
+                <span class="info-value skeleton skeleton-text" id="profile-info-role"></span>
+              </div>
+                          <!-- <div class="info-item"><span class="info-label">Employee ID</span><span class="info-value skeleton skeleton-text" id="profile-info-id"></span></div> -->
+              <div class="info-item"><span class="info-label">Hired Date</span><span class="info-value skeleton skeleton-text" id="profile-info-created"></span></div>
+              <div class="info-item"><span class="info-label">Account Status</span><span class="info-value skeleton skeleton-text" id="profile-info-status"></span></div>
+</div>
+          </div>
+
+          <!-- Right Column / Logout Quick Action Card -->
+          <div class="panel logout-panel-column">
+            <div class="panel-header">
+              <i class="fa-solid fa-shield-halved panel-icon"></i>
+              <div>
+                <h2>Session Security</h2>
+                <p class="panel-sub">Manage your active staff session.</p>
+              </div>
+            </div>
+            
+            <div class="logout-panel-body">
+              <p class="logout-description">Sign out securely when you are done managing bookings or shifts on this terminal.</p>
+              <button class="logout-action-btn" id="open-logout-modal-btn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <div>
+                  <strong>Log Out</strong>
+                  <span>End your session on this device</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Overlay -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <!-- Modal: Confirm Logout -->
+    <div id="modal-confirm-logout" class="modal-card hidden">
+      <div class="modal-header"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</div>
+      <div class="modal-body">Are you sure you want to end your session and log out?</div>
+      <div class="modal-actions">
+        <button class="btn btn-modal-no" id="logout-no-btn">No</button>
+        <button class="btn btn-modal-yes" id="logout-yes-btn">Yes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript File -->
+  <script type="module" src="./staff_profile.ts"></script>
+</body>
+</html>

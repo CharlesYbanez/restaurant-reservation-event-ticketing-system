@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forkful - Admin Role Management</title>
+
+    <!-- Font Awesome Icons & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- External CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./admin_manage_role.css">
+    <link rel="stylesheet" href="../shared/theme.css">
+    <link rel="stylesheet" href="../shared/forkfulNav.css">
+    <link rel="stylesheet" href="../shared/forkfulSkeleton.css">
+    <link rel="stylesheet" href="../shared/forkfulTables.css">
+</head>
+
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="brand">
+            <div class="logo-circle">
+                <img class="forkful-logo-mark" src="/forkful-logo.svg" alt="Forkful Pasta Bar logo">
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">Forkful</span>
+                <span class="brand-subtitle">PASTA BAR</span>
+            </div>
+        </div>
+
+        <nav class="nav-icons">
+            <a href="../admin_dashboard/admin_dashboard.html" class="nav-btn" title="Home" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+            <a href="../admin_reservation_approvals/admin_reservation_approvals.html" class="nav-btn" title="Reservation Approval Requests" aria-label="Reservation Approval Requests"><i class="fa-solid fa-clipboard-check"></i><span class="nav-count-badge" id="pendingApprovalsNavBadge" hidden></span></a>
+            <a href="../admin_manage_employees/admin_manage_employees.html" class="nav-btn" title="Employees" aria-label="Employees"><i class="fa-solid fa-users-gear"></i></a>
+            <a href="../admin_manage_tickets/admin_manage_tickets.html" class="nav-btn" title="Events and Tickets" aria-label="Events and Tickets"><i class="fa-solid fa-ticket"></i></a>
+            <a href="../admin_manage_content/admin_manage_content.html" class="nav-btn" title="Landing Page & Menu" aria-label="Landing Page and Menu"><i class="fa-solid fa-images"></i></a>
+            <a href="../admin_reports/admin_reports.html" class="nav-btn" title="Reports" aria-label="Reports"><i class="fa-solid fa-chart-line"></i></a>
+            <a href="../admin_activity_log/admin_activity_log.html" class="nav-btn" title="Activity Log" aria-label="Activity Log"><i class="fa-solid fa-clock-rotate-left"></i></a>
+            <a href="../admin_profile/admin_profile.html" class="nav-btn" title="Profile" aria-label="Profile"><i class="fa-solid fa-circle-user"></i></a>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container-fluid dashboard-wrapper">
+        <div class="dashboard-card">
+
+            <!-- Top Alert Notification Bar for Validation Errors -->
+            <div id="topBannerAlert" class="top-banner-alert hidden">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span id="topBannerMessage">Employee ID does not exist in the record</span>
+                <button class="banner-close" onclick="hideTopBanner()">&times;</button>
+            </div>
+
+            <!-- Management Header -->
+            <div class="header-actions">
+                <div>
+                    <h2 class="dashboard-title">Manage Roles</h2>
+                    <p class="subtitle">Assign, edit, and revoke user roles for system access control.</p>
+                </div>
+                <button class="btn-primary" onclick="openAddUserModal()">
+          <i class="fa-solid fa-user-plus"></i> Add User
+        </button>
+            </div>
+
+            <!-- Table Search & Filter -->
+            <div class="toolbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="roleSearch" placeholder="Search by name or Employee ID..." onkeyup="searchRoles()">
+                </div>
+            </div>
+
+            <!-- Roles Table -->
+            <div class="table-responsive table-scroll">
+                <table class="custom-table table-sticky">
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="roleTableBody">
+                        <!-- Dynamic rows injected via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- MODAL 1: ADD / EDIT USER MODAL             -->
+    <!-- ========================================== -->
+    <div id="userModal" class="modal-backdrop">
+        <div class="modal-box">
+            <header class="modal-header">
+                <h3 id="userModalTitle"><i class="fa-solid fa-user-plus"></i> Add User</h3>
+                <button class="modal-close-btn" onclick="closeModal('userModal')">&times;</button>
+            </header>
+
+            <form id="userForm" onsubmit="handleUserFormSubmit(event)">
+                <input type="hidden" id="editingUserId">
+
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="empIdInput">Employee ID <span class="required">*</span></label>
+                        <input type="text" id="empIdInput" placeholder="e.g., 2485903485" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nameInput">Name <span class="required">*</span></label>
+                        <input type="text" id="nameInput" placeholder="Full Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Role <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                <input type="radio" name="roleRadio" value="Admin" required>
+                <span>Admin</span>
+              </label>
+                            <label class="radio-label">
+                <input type="radio" name="roleRadio" value="Staff" required>
+                <span>Staff</span>
+              </label>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('userModal')">Cancel</button>
+                    <button type="submit" id="submitUserBtn" class="btn-primary">ADD</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 2: VIEW USER INFORMATION MODAL       -->
+    <!-- ========================================== -->
+    <div id="viewUserModal" class="modal-backdrop">
+        <div class="modal-box">
+            <header class="modal-header">
+                <h3><i class="fa-solid fa-address-card"></i> User Information</h3>
+                <button class="modal-close-btn" onclick="closeModal('viewUserModal')">&times;</button>
+            </header>
+            <div class="modal-body">
+                <div class="detail-item">
+                    <span>Employee ID</span>
+                    <strong id="viewEmpId">-</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Name</span>
+                    <strong id="viewName">-</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Role</span>
+                    <span id="viewRoleBadge" class="badge badge-staff">Staff</span>
+                </div>
+                <div class="detail-item">
+                    <span>Date Added</span>
+                    <strong id="viewDateAdded">-</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Login Status</span>
+                    <strong id="viewLoginStatus" style="color: var(--danger-red);">Disabled (Staff Access Blocked)</strong>
+                </div>
+            </div>
+            <footer class="modal-footer center-buttons">
+                <button class="btn-primary" onclick="closeModal('viewUserModal')">OK</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 3: CONFIRM ACTION (EDIT/SAVE)        -->
+    <!-- ========================================== -->
+    <div id="confirmActionModal" class="modal-backdrop">
+        <div class="modal-box alert-box">
+            <div class="modal-body text-center">
+                <div class="alert-icon warning"><i class="fa-solid fa-circle-question"></i></div>
+                <h3 id="confirmActionTitle">Are you sure?</h3>
+                <p id="confirmActionText">Are you sure you want to edit this user?</p>
+            </div>
+            <footer class="modal-footer center-buttons">
+                <button class="btn-secondary" onclick="closeModal('confirmActionModal')">No</button>
+                <button class="btn-primary" onclick="executePendingUserAction()">Yes</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 4: DELETE USER CONFIRMATION          -->
+    <!-- ========================================== -->
+    <div id="deleteUserModal" class="modal-backdrop">
+        <div class="modal-box alert-box">
+            <div class="modal-body text-center">
+                <div class="alert-icon danger"><i class="fa-solid fa-user-slash"></i></div>
+                <h3>Delete User</h3>
+                <p>Are you sure you want to delete this user?</p>
+                <p><strong id="deleteUserName">""</strong></p>
+            </div>
+            <footer class="modal-footer center-buttons">
+                <button class="btn-secondary" onclick="closeModal('deleteUserModal')">No</button>
+                <button class="btn-danger" onclick="executeDeleteUser()">Yes</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 5: SUCCESS POPUP NOTIFICATION        -->
+    <!-- ========================================== -->
+    <div id="successModal" class="modal-backdrop">
+        <div class="modal-box alert-box">
+            <div class="modal-body text-center">
+                <div class="alert-icon success"><i class="fa-solid fa-circle-check"></i></div>
+                <h3 id="successTitle">Success</h3>
+                <p id="successMessage">Operation completed successfully!</p>
+            </div>
+            <footer class="modal-footer center-buttons">
+                <button class="btn-primary" onclick="closeModal('successModal')">OK</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- External JS -->
+    <script type="module" src="../shared/activeNav.ts"></script>
+    <script src="./admin_manage_role.js"></script>
+    <script type="module" src="../shared/adminApprovalBadge.ts"></script>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title">
+  <title id="title">Forkful pasta dish illustration</title>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7EBDD"/><stop offset="1" stop-color="#EADCA6"/></linearGradient><radialGradient id="plate"><stop stop-color="#FFFEFA"/><stop offset="1" stop-color="#F3E8D8"/></radialGradient></defs>
+  <rect width="960" height="640" fill="url(#bg)"/>
+  <circle cx="480" cy="320" r="238" fill="#C5A059" opacity=".16"/>
+  <circle cx="480" cy="320" r="205" fill="url(#plate)" stroke="#D8C7B1" stroke-width="8"/>
+  <circle cx="480" cy="320" r="151" fill="none" stroke="#E7D8C6" stroke-width="3"/>
+  <g fill="none" stroke="#B2533E" stroke-width="13" stroke-linecap="round"><path d="M363 294c54-83 151-63 207 2s-41 108-92 53-74-79-102-31 38 90 108 62 69-75 28-102-92 4-77 45 79 41 99 3"/><path d="M385 367c34 44 122 48 176-5"/></g>
+  <g fill="#7A1C1C"><circle cx="400" cy="256" r="11"/><circle cx="543" cy="251" r="9"/><circle cx="565" cy="364" r="12"/><circle cx="418" cy="388" r="8"/></g>
+  <g fill="#66804C"><ellipse cx="451" cy="245" rx="9" ry="20" transform="rotate(-38 451 245)"/><ellipse cx="527" cy="385" rx="8" ry="18" transform="rotate(32 527 385)"/><ellipse cx="372" cy="332" rx="8" ry="17" transform="rotate(-55 372 332)"/></g>
+  <path d="M170 548h620" stroke="#B98E69" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+  <text x="480" y="590" fill="#4A0E0E" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="6">FORKFUL PASTA BAR</text>
+</svg>

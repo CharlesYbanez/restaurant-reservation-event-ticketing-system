@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forkful - Reservation Request Logs</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./staff_reservation_logs.css" />
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/forkfulNav.css">
+  <link rel="stylesheet" href="../shared/forkfulTables.css">
+</head>
+<body>
+  <header class="top-nav">
+    <div class="brand"><div class="logo-circle"><img class="forkful-logo-mark" src="/forkful-logo.svg" alt="Forkful Pasta Bar logo"></div><div class="brand-text"><span class="brand-title">Forkful</span><span class="brand-subtitle">PASTA BAR</span></div></div>
+    <nav class="nav-icons">
+      <a href="../staff_dashboard/staff_dashboard.html" class="nav-btn" title="Dashboard"><i class="fa-solid fa-house"></i></a>
+      <a href="../staff_seating_chart/staff_seating_chart.html" class="nav-btn" title="Seating Chart"><i class="fa-solid fa-chair"></i></a>
+      <a href="../staff_reservation_approvals/staff_reservation_approvals.html" class="nav-btn" title="Review Requests"><i class="fa-solid fa-clipboard-check"></i></a>
+      <a href="../staff_reservation_records/staff_reservation_records.html" class="nav-btn" title="Reservation Records"><i class="fa-solid fa-rectangle-list"></i></a>
+      <a href="./staff_reservation_logs.html" class="nav-btn active" title="Reservation Request Logs"><i class="fa-solid fa-list-check"></i></a>
+      <a href="../staff_profile/staff_profile.html" class="nav-btn" title="Profile"><i class="fa-solid fa-circle-user"></i></a>
+    </nav>
+  </header>
+  <main class="staff-log-container">
+    <div class="staff-log-heading"><div><h1>Reservation Request Logs</h1><p>Only approvals and rejections performed by your signed-in account are shown.</p></div><button type="button" id="refreshRequestLogs"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+    <section class="staff-log-card">
+      <div class="staff-log-filters">
+        <input id="requestLogSearch" type="search" placeholder="Search reservation code, customer, or status" aria-label="Search reservation request logs">
+        <select id="requestLogActionFilter" aria-label="Filter by action"><option value="all">All actions</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select>
+        <input id="requestLogDateFilter" type="date" aria-label="Filter by action date">
+        <button type="button" id="clearRequestLogFilters">Clear filters</button>
+      </div>
+      <p id="requestLogMessage" role="status" aria-live="polite">Loading your reservation actions…</p>
+      <div class="table-responsive table-scroll"><table class="table-sticky" data-forkful-table-search="external"><thead><tr><th>Action Date / Time</th><th>Reservation Code</th><th>Customer</th><th>Action</th><th>Current Status</th><th>Reservation Date</th></tr></thead><tbody id="requestLogRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
+    </section>
+  </main>
+  <script type="module" src="./staff_reservation_logs.ts"></script>
+  <script type="module" src="../shared/forkfulTableTools.js"></script>
+</body>
+</html>
