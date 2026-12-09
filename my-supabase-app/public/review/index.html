@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Share your Forkful Pasta Bar dining experience.">
+  <title>Share Your Experience | Forkful Pasta Bar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="./customer_dashboard.css">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./review.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a class="brand" href="/src/config/modules/landing_page/landing_page.html" aria-label="Forkful Pasta Bar home">
+        <div class="logo-circle">
+          <img class="forkful-logo-mark" src="/forkful-logo.svg" alt="Forkful Pasta Bar logo">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Forkful</span>
+          <span class="brand-subtitle">PASTA BAR</span>
+        </div>
+      </a>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <!-- <a class="nav-item" href="/src/config/modules/landing_page/landing_page.html" title="Home">
+          <i class="fa-solid fa-house"></i><span>Home</span>
+        </a> -->
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-fluid dashboard-wrapper review-page-wrapper">
+    <div class="dashboard-card review-page-card">
+      <section class="welcome-banner review-welcome-banner">
+        <div class="banner-content">
+          <div class="user-greeting-badge"><span class="pulse-dot"></span> Your feedback matters</div>
+          <h1 class="user-title">Share Your Experience</h1>
+          <p class="banner-subtitle">Thank you for dining with Forkful. Tell us what made your visit special.</p>
+        </div>
+        <div class="review-banner-icon" aria-hidden="true"><i class="fa-solid fa-star"></i></div>
+      </section>
+
+      <section class="review-form-card" aria-labelledby="reviewFormHeading">
+        <div class="review-form-heading">
+          <span class="stat-icon-wrapper"><i class="fa-regular fa-comment-dots"></i></span>
+          <div>
+            <h2 id="reviewFormHeading">Write a Review</h2>
+            <p>Your honest feedback helps us make every visit better.</p>
+          </div>
+        </div>
+
+        <form id="reviewForm" novalidate>
+          <label class="review-field" for="reviewerName">
+            <span>Your name</span>
+            <input id="reviewerName" name="reviewer_name" type="text" maxlength="100" autocomplete="name" placeholder="Enter your name" required>
+          </label>
+
+          <fieldset class="review-field rating-field">
+            <legend>Your rating</legend>
+            <div class="review-star-choices" role="radiogroup" aria-label="Choose a rating from one to five stars">
+              <label class="review-star-choice" title="1 star"><input type="radio" name="rating" value="1" required><span aria-hidden="true">★</span><small>1</small></label>
+              <label class="review-star-choice" title="2 stars"><input type="radio" name="rating" value="2"><span aria-hidden="true">★</span><small>2</small></label>
+              <label class="review-star-choice" title="3 stars"><input type="radio" name="rating" value="3"><span aria-hidden="true">★</span><small>3</small></label>
+              <label class="review-star-choice" title="4 stars"><input type="radio" name="rating" value="4"><span aria-hidden="true">★</span><small>4</small></label>
+              <label class="review-star-choice" title="5 stars"><input type="radio" name="rating" value="5"><span aria-hidden="true">★</span><small>5</small></label>
+            </div>
+          </fieldset>
+
+          <label class="review-field" for="reviewComment">
+            <span>Your comment</span>
+            <textarea id="reviewComment" name="comment" rows="5" maxlength="1000" placeholder="Share a few words about your experience..." required></textarea>
+            <small class="review-field-help"><span id="commentCount">0</span> / 1,000 characters</small>
+          </label>
+
+          <label class="review-honeypot" aria-hidden="true" tabindex="-1">
+            Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off">
+          </label>
+
+          <p id="reviewStatus" class="review-status" role="status" aria-live="polite"></p>
+          <button id="submitReviewButton" class="btn btn-primary review-submit-button" type="submit">
+            <i class="fa-solid fa-paper-plane"></i><span>Submit Review</span>
+          </button>
+        </form>
+
+        <div id="reviewThankYou" class="review-thank-you" hidden role="status" aria-live="polite">
+          <div class="review-thank-you-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <h2>Thank you for your review!</h2>
+          <p>Your feedback has been submitted successfully. We appreciate you sharing your experience with Forkful.</p>
+          
+        </div>
+      </section>
+      <p class="review-page-note"><i class="fa-solid fa-heart"></i> Made with care at Forkful Pasta Bar</p>
+    </div>
+  </main>
+  <script type="module" src="./review.js"></script>
+</body>
+</html>

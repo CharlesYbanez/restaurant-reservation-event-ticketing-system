@@ -1,0 +1,377 @@
+:root{font-family:Arial,Helvetica,sans-serif;color:#292421;background:#f8f4ef}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f8f4ef}.brand-bar{height:78px;background:#651d26;color:#fff;display:flex;align-items:center;gap:13px;padding:0 clamp(20px,6vw,90px);font-family:Georgia,serif;font-size:27px}.brand-bar a{margin-left:auto;color:#fff;font:14px Arial,sans-serif;text-decoration:none}.logo-placeholder{width:40px;height:40px;border:1px solid #ffffff55;border-radius:50%;display:inline-block}.login-layout{max-width:1120px;min-height:calc(100vh - 78px);margin:auto;padding:55px 26px;display:grid;grid-template-columns:1fr 0.88fr;align-items:center;gap:clamp(35px,8vw,100px)}.welcome-panel{max-width:480px}.eyebrow{color:#9a5b50;font-size:12px;font-weight:700;letter-spacing:3px}.welcome-panel h1{font-family:Georgia,serif;font-size:clamp(42px,5vw,64px);line-height:1.08;margin:12px 0 20px;color:#4c2023}.welcome-panel>p:not(.eyebrow){color:#6e625d;line-height:1.8;max-width:390px}.hero-image-placeholder{height:175px;max-width:410px;margin-top:35px;border-radius:16px;background:#efe4dc;border:1px dashed #d1bdb1}.login-card{background:#fff;border:1px solid #eee3dd;border-radius:18px;padding:clamp(26px,4vw,43px);box-shadow:0 15px 45px #49242a0c}.login-card h2{font-family:Georgia,serif;font-size:32px;color:#4c2023}.muted,.security-note{color:#7c716b;font-size:14px}.login-card form{margin-top:28px}.form-label{font-size:14px;font-weight:600}.form-control{min-height:48px;border-color:#e0d5ce}.form-control:focus{border-color:#8a3540;box-shadow:0 0 0 .2rem #8a354022}.password-wrap{position:relative}.password-wrap input{padding-right:65px}.show-password{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#762b35;font-size:13px}.login-button{min-height:49px;background:#6b202b;color:#fff;font-weight:600;margin-top:5px}.login-button:hover{background:#4e1720;color:#fff}.form-message{min-height:20px;font-size:13px;color:#b42318}.security-note{margin:22px 0 0;line-height:1.6;text-align:center;font-size:12px}@media(max-width:760px){.login-layout{grid-template-columns:1fr;padding:32px 18px}.welcome-panel{max-width:none}.welcome-panel h1{font-size:43px}.hero-image-placeholder{display:none}.login-card{max-width:520px;width:100%;margin:auto}.brand-bar{height:68px}.login-layout{min-height:calc(100vh - 68px)}}
+
+/* FORKFUL: Consistent employee login design */
+:root { --forkful-burgundy: #4a0e0e; --forkful-rust: #b2533e; --forkful-cream: #f7ebd9; }
+body { font-family: 'Poppins', Arial, sans-serif; color: #292421; background: var(--forkful-cream); }
+.brand-bar {
+  min-height: 70px; height: auto; padding: .65rem clamp(1rem, 4vw, 3rem);
+  background: var(--forkful-burgundy); box-shadow: 0 4px 14px rgba(35,8,8,.18);
+  font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
+}
+.brand-bar a {
+  padding: .55rem 1rem; border: 1px solid var(--forkful-cream); border-radius: 999px;
+  color: var(--forkful-burgundy); background: var(--forkful-cream);
+  font: 500 .88rem 'Poppins', Arial, sans-serif; transition: .2s ease;
+}
+.brand-bar a:hover { color: #fff; background: var(--forkful-rust); border-color: var(--forkful-rust); }
+.logo-placeholder { border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.12); }
+.login-layout {
+  width: min(1120px, calc(100% - 2rem)); min-height: calc(100vh - 70px);
+  margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) 0;
+  display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: stretch; gap: 1.25rem;
+}
+.welcome-panel {
+  min-height: 520px; padding: clamp(2rem, 4vw, 3.5rem); border-radius: 22px;
+  background: linear-gradient(145deg, #4a0e0e, #70221e); color: #fff;
+  display: flex; flex-direction: column; justify-content: center;
+  box-shadow: 0 16px 45px rgba(74,14,14,.16);
+}
+.welcome-panel .eyebrow { color: #f0d7bb; font-size: .75rem; font-weight: 600; letter-spacing: .2em; }
+.welcome-panel h1 { margin: .75rem 0 1rem; font: 700 clamp(2.2rem, 4vw, 3.3rem)/1.15 'Playfair Display', Georgia, serif; }
+.welcome-panel > p:last-of-type { color: rgba(255,255,255,.82); line-height: 1.8; }
+.hero-image-placeholder {
+  width: 100%; min-height: 115px; margin-top: 1.5rem; border: 1px solid rgba(255,255,255,.2);
+  border-radius: 16px; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.14), transparent 68%);
+}
+.login-card {
+  align-self: center; padding: clamp(2rem, 4vw, 3.5rem); border: 1px solid rgba(74,14,14,.08);
+  border-radius: 22px; background: #fff; box-shadow: 0 16px 45px rgba(74,14,14,.12);
+}
+.login-card h2 { margin: 0 0 .55rem; color: var(--forkful-burgundy); font: 700 2rem 'Playfair Display', Georgia, serif; }
+.login-card .muted, .security-note { color: #766d68; line-height: 1.6; }
+.login-card .form-label { color: #342c29; font-weight: 600; }
+.login-card .form-control {
+  min-height: 48px; border: 1px solid #ded5cf; border-radius: 9px;
+  font: 400 .95rem 'Poppins', Arial, sans-serif;
+}
+.login-card .form-control:focus { border-color: var(--forkful-rust); box-shadow: 0 0 0 .2rem rgba(178,83,62,.14); }
+.password-wrap { position: relative; }
+.password-wrap .form-control { padding-right: 4.5rem; }
+.show-password {
+  position: absolute; top: 50%; right: .75rem; transform: translateY(-50%);
+  border: 0; background: transparent; color: var(--forkful-rust);
+  font: 500 .85rem 'Poppins', Arial, sans-serif;
+}
+.login-button {
+  min-height: 48px; border: 0; border-radius: 9px; color: #fff;
+  background: var(--forkful-burgundy); font-weight: 600;
+}
+.login-button:hover { color: #fff; background: #380a0a; }
+.security-note { margin-top: 1.5rem; font-size: .8rem; text-align: center; }
+@media (max-width: 760px) {
+  .login-layout { grid-template-columns: 1fr; }
+  .welcome-panel { min-height: auto; padding: 2rem; }
+  .hero-image-placeholder { min-height: 55px; }
+}
+
+
+/* FORKFUL: Restaurant photography in the employee welcome panel. */
+.hero-image-placeholder { height: 190px; overflow: hidden; border: 0; background: #efe4dc; box-shadow: 0 10px 28px rgba(74,14,14,.12); }
+.hero-image-placeholder img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.logo-placeholder { display: grid; place-items: center; flex: 0 0 42px; }
+@media (max-width: 760px) { .hero-image-placeholder { display: block; height: 120px; max-width: 100%; margin-top: 1rem; } }
+
+
+/* FORKFUL AUTH POLISH: align employee login card and welcome panel with customer login. */
+:root {
+  --staff-burgundy: #4a0e0e;
+  --staff-burgundy-hover: #380a0a;
+  --staff-rust: #b2533e;
+  --staff-cream: #f7ebd9;
+  --staff-ink: #292421;
+  --staff-muted: #756963;
+}
+html { min-height: 100%; }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: radial-gradient(circle at 88% 14%, rgba(178,83,62,.08), transparent 25%), #faf9f7;
+  color: var(--staff-ink);
+}
+.brand-bar {
+  min-height: 70px;
+  height: auto;
+  padding: .65rem clamp(1rem, 4vw, 3rem);
+  gap: .8rem;
+  background: var(--staff-burgundy);
+  box-shadow: 0 5px 18px rgba(52,11,11,.16);
+  font-size: 1.42rem;
+  font-weight: 800;
+}
+.logo-placeholder {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+}
+.logo-placeholder .forkful-logo-mark { width: 29px; height: 29px; }
+.brand-bar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  margin-left: auto;
+  padding: .55rem 1.1rem;
+  border: 1px solid rgba(247,235,217,.8);
+  border-radius: 999px;
+  background: var(--staff-cream);
+  color: var(--staff-burgundy);
+  font-size: .84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.brand-bar a:hover {
+  transform: translateY(-1px);
+  border-color: var(--staff-rust);
+  background: var(--staff-rust);
+  color: #fff;
+  box-shadow: 0 7px 16px rgba(0,0,0,.12);
+}
+.login-layout {
+  width: min(1160px, calc(100% - 2rem));
+  min-height: min(760px, calc(100svh - 70px));
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2.1rem) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.9rem, 2vw, 1.3rem);
+}
+.welcome-panel {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 560px;
+  max-width: none;
+  padding: clamp(1.5rem, 3vw, 2.6rem);
+  overflow: hidden;
+  border: 1px solid rgba(74,14,14,.14);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #4a0e0e 0%, #651d26 56%, #742b2b 100%);
+  color: #fff;
+  box-shadow: 0 18px 48px rgba(74,14,14,.17);
+}
+.welcome-panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 320px;
+  height: 320px;
+  top: -150px;
+  right: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247,235,217,.16), rgba(247,235,217,0) 70%);
+  pointer-events: none;
+}
+.welcome-panel .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0 0 1rem;
+  padding: .45rem .75rem;
+  border: 1px solid rgba(247,235,217,.24);
+  border-radius: 999px;
+  background: rgba(247,235,217,.09);
+  color: #f0d7bb;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .19em;
+}
+.welcome-panel h1 {
+  max-width: 480px;
+  margin: .15rem 0 1rem;
+  color: #fff !important;
+  font-size: clamp(2rem, 3.7vw, 3rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.welcome-panel > p:not(.eyebrow) {
+  max-width: 30rem;
+  margin: 0;
+  color: rgba(255,255,255,.82);
+  font-size: clamp(.88rem, 1.25vw, .98rem);
+  line-height: 1.75;
+}
+.hero-image-placeholder {
+  width: 100%;
+  height: clamp(155px, 18vw, 205px);
+  max-width: none;
+  margin-top: auto;
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: 17px;
+  overflow: hidden;
+  background: rgba(255,255,255,.08);
+  box-shadow: 0 13px 28px rgba(25,4,4,.24);
+}
+.hero-image-placeholder img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .5s ease;
+}
+.welcome-panel:hover .hero-image-placeholder img { transform: scale(1.025); }
+.login-card {
+  position: relative;
+  min-width: 0;
+  min-height: 560px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.6rem, 3.4vw, 3rem);
+  overflow: hidden;
+  border: 1px solid rgba(74,14,14,.09);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(45,24,19,.09);
+}
+.login-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 2rem;
+  right: 2rem;
+  height: 4px;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(90deg, var(--staff-burgundy), var(--staff-rust));
+}
+.login-card h2 {
+  margin: 0 0 .55rem;
+  color: var(--staff-burgundy);
+  font-size: clamp(1.75rem, 2.5vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+.login-card .muted {
+  margin: 0;
+  color: var(--staff-muted);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.login-card form { width: 100%; margin-top: 1.8rem; }
+.login-card .form-label {
+  margin-bottom: .5rem;
+  color: #342c29;
+  font-size: .84rem;
+  font-weight: 700;
+}
+.login-card .form-control {
+  min-height: 50px;
+  padding: .7rem .85rem;
+  border: 1px solid #ded4cd;
+  border-radius: 11px;
+  background: #fcfaf8;
+  color: var(--staff-ink);
+  font-size: .88rem;
+}
+.login-card .form-control::placeholder { color: #a79b94; }
+.login-card .form-control:focus {
+  border-color: var(--staff-rust);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(178,83,62,.12);
+}
+.password-wrap .form-control { padding-right: 4.5rem; }
+.show-password {
+  right: .85rem;
+  color: var(--staff-rust);
+  font-size: .82rem;
+  font-weight: 700;
+}
+.show-password:hover { color: var(--staff-burgundy); }
+.form-message {
+  min-height: 20px;
+  margin: .6rem 0 .25rem;
+  color: #b42318;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+.login-button {
+  min-height: 52px;
+  margin-top: .35rem;
+  border: 0;
+  border-radius: 11px;
+  background: var(--staff-burgundy);
+  color: #fff;
+  font-size: .98rem;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(74,14,14,.15);
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.login-button:hover {
+  transform: translateY(-1px);
+  background: var(--staff-burgundy-hover);
+  color: #fff;
+  box-shadow: 0 11px 23px rgba(74,14,14,.2);
+}
+.login-button:active { transform: translateY(0); }
+.login-button:disabled { opacity: .72; cursor: wait; }
+.security-note {
+  margin: 1.35rem 0 0;
+  color: var(--staff-muted);
+  font-size: .78rem;
+  line-height: 1.6;
+}
+
+/* Keep the two cards visible side-by-side at common tablet widths. */
+@media (min-width: 700px) and (max-width: 900px) {
+  .login-layout { gap: .85rem; width: calc(100% - 1.5rem); }
+  .welcome-panel, .login-card { min-height: 525px; padding: 1.45rem; }
+  .welcome-panel h1 { font-size: 2.05rem; }
+  .welcome-panel > p:not(.eyebrow) { font-size: .84rem; }
+  .hero-image-placeholder { height: 145px; }
+  .login-card form { margin-top: 1.3rem; }
+}
+@media (max-width: 699.98px) {
+  .brand-bar { min-height: 64px; padding-inline: .9rem; font-size: 1.2rem; }
+  .logo-placeholder { width: 40px; height: 40px; flex-basis: 40px; }
+  .brand-bar a { min-height: 37px; padding: .45rem .8rem; font-size: .78rem; }
+  .login-layout {
+    width: min(540px, calc(100% - 1.25rem));
+    min-height: 0;
+    padding: 1rem 0 1.4rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .9rem;
+  }
+  .welcome-panel {
+    min-height: 0;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+  .welcome-panel h1 { font-size: 2rem; }
+  .hero-image-placeholder { height: 155px; margin-top: 1.1rem; }
+  .login-card {
+    min-height: 0;
+    padding: 1.55rem;
+    border-radius: 20px;
+  }
+  .login-card form { margin-top: 1.35rem; }
+}
+@media (max-width: 420px) {
+  .brand-bar { padding-inline: .75rem; font-size: 1.08rem; }
+  .brand-bar a { padding-inline: .7rem; }
+  .welcome-panel, .login-card { padding: 1.25rem; }
+  .welcome-panel h1 { font-size: 1.78rem; }
+  .hero-image-placeholder { height: 140px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-placeholder img, .login-button, .brand-bar a { transition: none; }
+}
+
+
+/* FORKFUL: Keep one custom eye control and suppress browser-native reveal buttons. */
+#password::-ms-reveal, #password::-ms-clear { display:none; }
+#password::-webkit-credentials-auto-fill-button, #password::-webkit-password-reveal-button { display:none !important; }
+.show-password { font-size:0; display:grid; place-items:center; }
+.show-password svg { width:19px; height:19px; }
+
+
+/* FORKFUL: Keep inactive employee login visually disabled until both fields are valid. */
+.login-button:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }

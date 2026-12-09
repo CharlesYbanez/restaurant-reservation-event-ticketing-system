@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forkful | Reservation Approval Requests</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./admin_reservation_approvals.css">
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/forkfulNav.css">
+  <link rel="stylesheet" href="../shared/forkfulTables.css">
+  <link rel="stylesheet" href="../shared/forkfulSkeleton.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <div class="logo-circle"><img class="forkful-logo-mark" src="/forkful-logo.svg" alt="Forkful Pasta Bar logo"></div>
+      <div class="brand-text"><span class="brand-title">Forkful</span><span class="brand-subtitle">PASTA BAR</span></div>
+    </div>
+    <nav class="nav-icons" aria-label="Admin navigation">
+      <a href="../admin_dashboard/admin_dashboard.html" class="nav-btn" title="Home" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+      <a href="./admin_reservation_approvals.html" class="nav-btn active" title="Reservation Approval Requests" aria-label="Reservation Approval Requests" aria-current="page"><i class="fa-solid fa-clipboard-check"></i><span class="nav-count-badge" id="pendingApprovalsNavBadge" hidden></span></a>
+      <a href="../admin_manage_employees/admin_manage_employees.html" class="nav-btn" title="Employees" aria-label="Employees"><i class="fa-solid fa-users-gear"></i></a>
+      <a href="../admin_manage_tickets/admin_manage_tickets.html" class="nav-btn" title="Events and Tickets" aria-label="Events and Tickets"><i class="fa-solid fa-ticket"></i></a>
+      <a href="../admin_manage_content/admin_manage_content.html" class="nav-btn" title="Landing Page & Menu" aria-label="Landing Page and Menu"><i class="fa-solid fa-images"></i></a>
+      <a href="../admin_reports/admin_reports.html" class="nav-btn" title="Reports" aria-label="Reports"><i class="fa-solid fa-chart-line"></i></a>
+      <a href="../admin_activity_log/admin_activity_log.html" class="nav-btn" title="Activity Log" aria-label="Activity Log"><i class="fa-solid fa-clock-rotate-left"></i></a>
+      <a href="../admin_profile/admin_profile.html" class="nav-btn" title="Profile" aria-label="Profile"><i class="fa-solid fa-circle-user"></i></a>
+    </nav>
+  </header>
+
+  <main class="approval-wrapper">
+    <section class="approval-panel">
+      <header class="page-heading">
+        <div>
+          <p class="eyebrow">RESERVATION MANAGEMENT</p>
+          <h1>Reservation Approval Requests</h1>
+          <p>Review customer reservations, inspect pre-orders and payment details, and process requests.</p>
+        </div>
+        <button type="button" class="primary-button refresh-button" id="refreshApprovalRequests"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </header>
+
+      <div class="approval-tabs" role="tablist" aria-label="Reservation request views">
+        <button type="button" class="approval-tab active" id="pendingApprovalTab" role="tab" aria-selected="true" data-view="pending">Pending requests <span id="pendingTabCount">—</span></button>
+        <button type="button" class="approval-tab" id="historyApprovalTab" role="tab" aria-selected="false" data-view="history">Approval history</button>
+      </div>
+
+      <section class="approval-filters" aria-label="Search and filter reservations">
+        <label class="filter-field search-field" for="approvalSearch">Search
+          <input type="search" id="approvalSearch" placeholder="Customer, code, phone, email, table…">
+        </label>
+        <label class="filter-field" for="approvalDateFilter">Reservation date
+          <input type="date" id="approvalDateFilter">
+        </label>
+        <label class="filter-field" for="approvalGuestFilter">Guests
+          <select id="approvalGuestFilter"><option value="all">Any party size</option><option value="1-2">1–2 guests</option><option value="3-4">3–4 guests</option><option value="5-6">5–6 guests</option><option value="7+">7+ guests</option></select>
+        </label>
+        <label class="filter-field" id="approvalHistoryStatusField" for="approvalHistoryStatusFilter" hidden>Status
+          <select id="approvalHistoryStatusFilter"><option value="all">Approved and rejected</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select>
+        </label>
+        <button type="button" class="secondary-button clear-filters-button" id="clearApprovalFilters">Clear filters</button>
+      </section>
+
+      <p class="approval-message" id="approvalPageMessage" role="status" aria-live="polite">Loading reservation requests…</p>
+      <div class="approval-table-shell" data-forkful-table-search="external">
+        <div class="table-scroll">
+          <table class="approval-table table-sticky">
+            <thead>
+              <tr><th>Reservation code</th><th>Customer</th><th>Phone</th><th>Email</th><th>Date</th><th>Time block</th><th>Guests</th><th>Table</th><th>Payment</th><th>Status</th><th>Details</th></tr>
+            </thead>
+            <tbody id="approvalTableBody"><tr><td colspan="11" class="table-empty-cell">Loading reservation requests…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="approval-modal-backdrop" id="requestDetailsModal" hidden>
+    <section class="approval-details-modal" role="dialog" aria-modal="true" aria-labelledby="requestDetailsTitle">
+      <header class="details-modal-header">
+        <div><p class="eyebrow">RESERVATION DETAILS</p><h2 id="requestDetailsTitle">Reservation</h2></div>
+        <button type="button" class="modal-close-button" id="closeRequestDetails" aria-label="Close details"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      <div class="details-modal-body" id="requestDetailsContent"></div>
+      <footer class="details-modal-footer">
+        <p id="requestReviewMessage" class="review-message" role="status" aria-live="polite"></p>
+        <div class="details-modal-actions" id="requestReviewActions" hidden>
+          <label class="rejection-reason-field" for="adminRejectionReason">Rejection reason <span>(required when rejecting)</span><textarea id="adminRejectionReason" rows="2" placeholder="Enter a clear reason for rejecting this reservation"></textarea></label>
+          <div class="review-buttons"><button type="button" class="secondary-button" id="closeRequestDetailsFooter">Close</button><button type="button" class="reject-button" id="rejectRequestButton">Reject</button><button type="button" class="primary-button" id="approveRequestButton">Approve</button></div>
+        </div>
+        <div class="details-modal-actions" id="historyModalActions"><button type="button" class="primary-button" id="closeHistoryDetails">Close</button></div>
+      </footer>
+    </section>
+  </div>
+
+  <script type="module" src="./admin_reservation_approvals.ts"></script>
+  <script type="module" src="../shared/adminApprovalBadge.ts"></script>
+  <script type="module" src="../shared/forkfulTableTools.js"></script>
+  <script type="module" src="../shared/forkfulNav.js"></script>
+  <script type="module" src="../shared/forkfulTableResponsive.js"></script>
+</body>
+</html>

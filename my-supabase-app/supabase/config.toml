@@ -1,0 +1,9 @@
+# The function checks employee JWTs itself with auth.getUser().
+# This setting is needed for the first-time bootstrap request, which is protected by BOOTSTRAP_SECRET.
+# Keep BOOTSTRAP_SECRET private and remove/rotate it after initial setup.
+[functions.employee-admin]
+verify_jwt = false
+[functions.send-email]
+verify_jwt = true
+[functions.customer-registration]
+verify_jwt = false

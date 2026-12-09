@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forkful — Menu</title>
+  <meta name="description" content="Explore the Forkful Pasta Bar menu — handmade pasta, fresh ingredients and comforting dishes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="./menu.css">
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/forkfulNav.css">
+</head>
+<body>
+
+  <!-- ============ HEADER (Matches Landing Page Navigation) ============ -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="../landing_page/landing_page.html" class="logo" aria-label="Forkful home">
+        <img class="forkful-logo-mark" src="/forkful-logo.svg" alt="" aria-hidden="true">
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <ul>
+          <li><a href="../landing_page/landing_page.html#about">About Us</a></li>
+          <li><a href="./menu.html" class="is-current">Menu</a></li>
+          <li><a href="../landing_page/landing_page.html#events">Events</a></li>
+          <li><a href="../login/login.html" class="nav-book">Book Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-fluid menu-main">
+    <div class="container">
+      <header class="menu-header">
+        <h1 class="menu-title">Our Menu</h1>
+        <p class="menu-sub">Explore our pasta dishes, appetizers, desserts, and drinks.</p>
+      </header>
+
+      <div class="filter-wrap">
+        <label class="visually-hidden" for="sauce-filter">Filter the menu by category</label>
+        <select id="sauce-filter" class="menu__filter">
+          <option value="all" selected>Select One</option>
+          <option value="Red Sauce">Red Sauce</option>
+          <option value="White Sauce">White Sauce</option>
+          <option value="Oil-Based">Oil-Based</option>
+        </select>
+      </div>
+
+      <section id="pasta-grid" class="pasta-grid" aria-live="polite" aria-label="Restaurant menu"></section>
+    </div>
+  </main>
+
+  <script type="module" src="./menu.ts"></script>
+</body>
+</html>

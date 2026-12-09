@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Forkful | Employee Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="./staff_login.css" />
+  <link rel="stylesheet" href="../shared/forkfulNav.css">
+</head>
+<body>
+  <header class="brand-bar"><span class="logo-placeholder" aria-hidden="true"><img class="forkful-logo-mark" src="/forkful-logo.svg" alt="" aria-hidden="true"></span><span>Forkful</span><a href="../landing_page/landing_page.html">Back to website</a></header>
+  <main class="container-fluid login-layout">
+    <section class="welcome-panel"><p class="eyebrow">FORKFUL PASTA BAR</p><h1>Welcome<br />back to the team.</h1><p>Sign in to manage reservations, events, and restaurant operations.</p><div class="hero-image-placeholder"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=85" alt="Forkful dining room ready for service" onerror="this.onerror=null;this.src='/forkful-image-fallback.svg'"></div></section>
+    <section class="login-card">
+      <h2>Employee Login</h2><p class="muted">Use the Employee ID assigned by your administrator.</p>
+      <form id="staffLoginForm" novalidate>
+        <div class="mb-3"><label class="form-label" for="employeeCode">Employee ID</label><input class="form-control" id="employeeCode" name="employeeCode" placeholder="EMP-0001" autocomplete="username" required /></div>
+        <div class="mb-3"><label class="form-label" for="password">Password</label><div class="password-wrap"><input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required /><button type="button" id="showPassword" class="show-password" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div>
+        <p id="formMessage" class="form-message" role="alert" aria-live="polite"></p>
+        <button id="loginButton" class="btn login-button w-100" type="submit"><span id="buttonText">Sign in</span><span id="buttonSpinner" class="spinner-border spinner-border-sm ms-2 d-none" aria-hidden="true"></span></button>
+      </form>
+      <p class="security-note">Employee accounts are created and managed by Forkful administrators.</p>
+    </section>
+  </main>
+  <script type="module" src="./staff_login.ts"></script>
+</body>
+</html>

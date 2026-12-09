@@ -1,0 +1,1125 @@
+/* ROOT VARIABLES (COLOR PALETTE) */
+:root {
+  --bg-dark: #3a0007;
+  --bg-cream: #efe9db;
+  --card-bg: #ffffff;
+  --panel-bg: #f9f7f2;
+  --burgundy: #5c0601;
+  --burgundy-hover: #420400;
+  --border-color: #d1c8b8;
+  --accent-gold: #C5A059;
+  
+  /* Status Badges */
+  --status-arrived: #2e7d32;
+  --status-waiting: #e65100;
+  --status-delayed: #f57c00;
+  
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* RESET & BASE STYLES */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-dark);
+  color: #222222;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOP NAVIGATION BAR */
+.top-nav {
+  background-color: var(--burgundy);
+  color: #ffffff;
+  padding: 0.8rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.logo-circle {
+  width: 44px;
+  height: 44px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--accent-gold);
+}
+
+.logo-circle span {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--burgundy);
+  font-style: italic;
+  text-transform: lowercase;
+}
+
+.brand-title {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* NAV ICONS */
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 1.35rem;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  position: relative;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.nav-btn.active {
+  color: #ffd7a8;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 20%;
+  width: 60%;
+  height: 3px;
+  background-color: #ffd7a8;
+  border-radius: 2px;
+}
+
+/* MAIN CONTENT AREA */
+.main-container {
+  background-color: var(--bg-cream);
+  flex: 1;
+  margin: 1.5rem auto;
+  width: 92%;
+  max-width: 1280px;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* PAGE VIEWS */
+.page-view {
+  display: none;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.page-view.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* WELCOME BANNER */
+.welcome-banner h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #222222;
+  margin-bottom: 1.5rem;
+}
+
+/* DASHBOARD GRID: bookings and activity log share the same row on wide screens */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: stretch;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.dashboard-grid > .card { min-width: 0; }
+.activity-card .card-body { min-width: 0; }
+.filter-controls {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  font-size: .9rem;
+}
+.filter-controls select,
+.filter-controls button,
+.load-older-button {
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  background: #fff;
+  color: #222;
+  padding: .5rem .65rem;
+  font: inherit;
+  cursor: pointer;
+}
+.filter-controls button,
+.load-older-button { border-color: var(--burgundy); color: var(--burgundy); font-weight: 700; }
+.filter-controls button:disabled,
+.load-older-button:disabled { opacity: .55; cursor: wait; }
+.activity-message { color: #555; font-size: .85rem; margin-bottom: .65rem; }
+.activity-log-list {
+  max-height: 440px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  padding-right: .2rem;
+}
+.activity-entry {
+  padding: .8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--panel-bg);
+  overflow-wrap: anywhere;
+}
+.activity-entry-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:.75rem; flex-wrap:wrap; }
+.activity-entry time { color:#666; font-size:.76rem; }
+.activity-entry p { margin-top:.4rem; font-size:.88rem; line-height:1.45; }
+.load-older-button { margin-top: 1rem; }
+
+
+/* CARD COMPONENT */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+}
+
+.card-header .icon {
+  font-size: 1.5rem;
+  color: var(--burgundy);
+}
+
+.card-header h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.card-header .subtitle {
+  font-size: 0.82rem;
+  color: #666;
+  margin-top: 2px;
+}
+
+/* TABLES */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.data-table th, 
+.data-table td {
+  padding: 0.75rem 1rem;
+}
+
+.data-table th {
+  font-weight: 600;
+  color: #444;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.data-table td {
+  border-bottom: 1px solid var(--border-color);
+  color: #222;
+}
+
+/* STATUS BADGES */
+.status-badge {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 20px;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  text-transform: capitalize;
+  min-width: 80px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.status-arrived { background-color: var(--status-arrived); }
+.status-waiting { background-color: var(--status-waiting); }
+.status-delayed { background-color: var(--status-delayed); }
+.status-pending { background-color: #a65d00; }
+.status-approved { background-color: #2e7d32; }
+.status-rejected, .status-cancelled { background-color: #b3261e; }
+.status-done { background-color: #555b61; }
+.status-unknown { background-color: #555b61; }
+
+/* QUICK ACTION BUTTONS */
+.quick-actions-section {
+  margin-top: 2rem;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #222222;
+  margin-bottom: 1.0rem;
+}
+
+.action-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1rem 1.5rem;
+  border-radius: 30px;
+  font-family: var(--font-sans);
+  font-size: 1.0rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary-dark {
+  background-color: var(--burgundy);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 10px rgba(92, 6, 1, 0.3);
+}
+
+.btn-primary-dark:hover {
+  background-color: var(--burgundy-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(92, 6, 1, 0.4);
+}
+
+.btn-outline-dark {
+  background-color: transparent;
+  color: var(--burgundy);
+  border: 2px solid var(--burgundy);
+}
+
+.btn-outline-dark:hover {
+  background-color: var(--burgundy);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1000px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .action-buttons-grid {
+    grid-template-columns: 1fr;
+  }
+  .top-nav {
+    padding: 0.8rem 1rem;
+  }
+  .brand-title {
+    font-size: 1.4rem;
+  }
+  .main-container {
+    width: 95%;
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .data-table { min-width: 620px; }
+  .card { padding: .9rem; }
+  .card-header h3 { font-size: 1.05rem; }
+  .activity-entry-heading { display: block; }
+  .activity-entry time { display: block; margin-top: .25rem; }
+}
+
+/* FORKFUL: Consistent staff/admin navigation styling */
+header.navbar,
+header.top-nav {
+  width: 100%; min-height: 72px; padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
+  background: #4a0e0e; color: #fff; box-shadow: 0 4px 14px rgba(35, 8, 8, 0.18);
+  position: sticky; top: 0; z-index: 1000;
+}
+header.navbar .logo-container, header.top-nav .brand {
+  display: flex; align-items: center; gap: 0.75rem; min-width: 0;
+}
+header.navbar .logo-badge, header.top-nav .logo-circle {
+  width: 44px; height: 44px; min-width: 44px; border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: #fff; background: rgba(255,255,255,.10);
+  font-family: 'Playfair Display', Georgia, serif; font-size: 0.72rem; font-weight: 700;
+}
+header.navbar .logo-badge small { display: none; }
+header.navbar .brand-title, header.top-nav .brand-title {
+  margin: 0; color: #fff; font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.55rem; font-weight: 700; letter-spacing: .2px;
+}
+header.navbar .nav-icons, header.top-nav .nav-icons {
+  display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .55rem;
+}
+header.navbar .nav-btn, header.top-nav .nav-btn {
+  width: 42px; height: 42px; padding: 0; border: 1px solid transparent; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.88); background: transparent; font-size: 1.05rem;
+  text-decoration: none; cursor: pointer; transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+header.navbar .nav-btn:hover, header.top-nav .nav-btn:hover,
+header.navbar .nav-btn.active, header.top-nav .nav-btn.active {
+  color: #4a0e0e; background: #f7ebd9; transform: translateY(-1px);
+}
+header.navbar .nav-btn:focus-visible, header.top-nav .nav-btn:focus-visible {
+  outline: 2px solid #f7ebd9; outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  header.navbar, header.top-nav { padding: .65rem .85rem; gap: .5rem; }
+  header.navbar .brand-title, header.top-nav .brand-title { font-size: 1.25rem; }
+  header.navbar .nav-icons, header.top-nav .nav-icons { gap: .15rem; }
+  header.navbar .nav-btn, header.top-nav .nav-btn { width: 36px; height: 36px; font-size: .95rem; }
+}
+
+.status-no_show { background-color: #7b1f2a; }
+
+/* FORKFUL: staff dashboard calendar */
+.staff-calendar-card { margin-top: 1.25rem; }
+.staff-calendar-controls button { border: 1px solid var(--border-color); border-radius: 8px; background: #fff; color: var(--burgundy); padding: .55rem .85rem; font-weight: 700; }
+.staff-calendar-layout { display: grid; grid-template-columns: minmax(260px,420px) 1fr; gap: 1.2rem; align-items: start; }
+.staff-calendar-controls { display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem; }.staff-calendar-controls strong { color: var(--burgundy); }
+.staff-calendar-weekdays,.staff-calendar-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px; }
+.staff-calendar-weekdays span { text-align: center; color: #84796e; font-size: .72rem; font-weight: 700; }
+.staff-calendar-day { min-height: 34px; border: 1px solid transparent; border-radius: 7px; background: #faf8f3; color: #3e3732; position: relative; }
+.staff-calendar-day.outside { opacity: .25; }.staff-calendar-day.has-event::after,.staff-calendar-day.is-closed::after { content: ''; width: 6px; height: 6px; border-radius: 50%; position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); }
+.staff-calendar-day.has-event::after { background: #c59b42; }.staff-calendar-day.is-closed { background: #eee9e4; }.staff-calendar-day.is-closed::after { background: #827a74; }
+.staff-calendar-day.selected { outline: 2px solid var(--burgundy); font-weight: 800; }
+.staff-calendar-legend { display: flex; gap: 1rem; margin-top: .5rem; font-size: .76rem; color: #786d64; }.staff-calendar-legend span { display: flex; align-items: center; gap: .3rem; }.staff-calendar-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }.staff-event-dot { background: #c59b42; }.staff-closed-dot { background: #827a74; }
+.staff-calendar-notice { padding: .85rem; border-radius: 8px; background: #fffdfa; border: 1px solid #eee5db; color: #62574f; min-height: 70px; }
+@media(max-width:720px) { .staff-calendar-layout { grid-template-columns:1fr; } }
+
+
+/* FORKFUL UI POLISH: dashboard card rhythm, sizing and responsive layout. */
+body {
+  overflow-x: hidden;
+}
+
+.main-container {
+  width: min(94%, 1320px);
+  max-width: 1320px;
+  min-width: 0;
+  margin: 24px auto;
+  padding: 24px;
+}
+
+.welcome-banner {
+  margin-bottom: 16px;
+}
+
+.welcome-banner h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  line-height: 1.35;
+}
+
+.dashboard-grid {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: stretch;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.dashboard-grid > .card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  padding: 20px;
+}
+
+.dashboard-grid > .card > .card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+}
+
+.card-header {
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  min-width: 0;
+}
+
+.card-header .icon {
+  flex: 0 0 auto;
+  font-size: 1.35rem;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.card-header .subtitle {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.filter-controls {
+  gap: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.filter-controls select,
+.filter-controls button,
+.load-older-button {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.activity-message {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.activity-log-list {
+  max-height: 420px;
+  gap: 10px;
+  padding: 0 4px 4px 0;
+}
+
+.activity-entry {
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.activity-entry p {
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.staff-calendar-card {
+  min-width: 0;
+  margin: 0 0 24px;
+  padding: 20px;
+}
+
+.staff-calendar-card .card-header {
+  margin-bottom: 16px;
+}
+
+.staff-calendar-layout {
+  grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+}
+
+.staff-calendar-layout > * {
+  min-width: 0;
+}
+
+.staff-calendar-controls button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 8px 12px;
+}
+
+.staff-calendar-weekdays,
+.staff-calendar-days {
+  gap: 6px;
+}
+
+.staff-calendar-day {
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.staff-calendar-legend {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.staff-calendar-notice {
+  min-height: 76px;
+  margin: 0;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.quick-actions-section {
+  margin-top: 24px;
+}
+
+.section-title {
+  margin-bottom: 14px;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.action-buttons-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+
+.action-btn {
+  min-height: 48px;
+  min-width: 0;
+  padding: 12px 16px;
+  gap: 10px;
+  border-radius: 24px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.action-btn span {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .dashboard-grid > .card {
+    height: auto;
+  }
+
+  .staff-calendar-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .main-container {
+    width: calc(100% - 24px);
+    margin: 12px auto;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .dashboard-grid {
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .dashboard-grid > .card,
+  .staff-calendar-card {
+    padding: 16px;
+  }
+
+  .staff-calendar-card {
+    margin-bottom: 18px;
+  }
+
+  .card-header {
+    align-items: flex-start;
+  }
+
+  .staff-calendar-layout {
+    gap: 14px;
+  }
+
+  .action-buttons-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .main-container {
+    width: calc(100% - 16px);
+    padding: 12px;
+  }
+
+  .dashboard-grid > .card,
+  .staff-calendar-card {
+    padding: 14px;
+  }
+
+  .card-header h3 {
+    font-size: 17px;
+  }
+
+  .filter-controls {
+    align-items: stretch;
+  }
+
+  .filter-controls select,
+  .filter-controls button {
+    flex: 1 1 auto;
+  }
+}
+
+/* FORKFUL: compact staff calendar and single-line booking status badges. */
+.staff-calendar-card { max-width: 980px; margin: 1.15rem auto 0; }
+.staff-calendar-layout { grid-template-columns: minmax(260px, 340px) minmax(0, 1fr) !important; gap: 1rem; }
+.staff-calendar-days { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.staff-calendar-days > * { min-height: 34px; }
+.status-badge { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap !important; min-width: 88px; padding: .35rem .7rem; flex-shrink: 0; box-sizing: border-box; }
+@media (max-width: 760px) { .staff-calendar-card { max-width: 100%; } .staff-calendar-layout { grid-template-columns: minmax(0, 1fr) !important; } .quick-actions-section { margin-top: 1rem; } }
+
+
+/* FORKFUL: Quick actions remain in their original section below the restaurant calendar. */
+.quick-actions-section {
+  max-width: 980px;
+  margin: 24px auto 0;
+  padding: 16px;
+  border: 1px solid #e2d9cc;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(53, 32, 20, .06);
+}
+
+.quick-actions-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.quick-actions-heading h3 {
+  margin: 0;
+  color: #29231f;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.quick-actions-heading > span {
+  color: #887d71;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.quick-actions-section .action-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.quick-actions-section .action-btn {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  justify-content: initial;
+  min-width: 0;
+  min-height: 76px;
+  padding: 10px;
+  gap: 9px;
+  border: 1px solid #e7dfd4;
+  border-radius: 12px;
+  text-align: left;
+  text-decoration: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.quick-actions-section .action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(92, 6, 1, .09);
+  color: var(--burgundy);
+  font-size: 15px;
+}
+
+.quick-actions-section .action-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.quick-actions-section .action-copy strong {
+  color: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.quick-actions-section .action-copy small {
+  color: #84796f;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.quick-actions-section .action-arrow {
+  color: #a79b8e;
+  font-size: 11px;
+  transition: transform .2s ease;
+}
+
+.quick-actions-section .btn-primary-dark {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: #fff;
+}
+
+.quick-actions-section .btn-primary-dark .action-icon {
+  background: rgba(255, 255, 255, .13);
+  color: #fff;
+}
+
+.quick-actions-section .btn-primary-dark .action-copy small,
+.quick-actions-section .btn-primary-dark .action-arrow {
+  color: rgba(255, 255, 255, .76);
+}
+
+.quick-actions-section .btn-outline-dark {
+  background: #fbfaf7;
+  color: var(--burgundy);
+}
+
+.quick-actions-section .action-btn:hover {
+  border-color: var(--accent-gold);
+  box-shadow: 0 5px 12px rgba(53, 32, 20, .08);
+  transform: translateY(-2px);
+}
+
+.quick-actions-section .action-btn:hover .action-arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 760px) {
+  .quick-actions-section {
+    max-width: 100%;
+    margin-top: 16px;
+    padding: 13px;
+  }
+
+  .quick-actions-section .action-buttons-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quick-actions-section .action-btn {
+    min-height: 68px;
+  }
+}
+
+@media (max-width: 420px) {
+  .quick-actions-heading > span {
+    display: none;
+  }
+}
+
+/* FORKFUL: balanced staff dashboard columns.
+   Left: Today's Bookings expands to fill the height of the right-hand card stack.
+   Right: Restaurant Calendar and Activity Log remain stacked. */
+.dashboard-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+  margin-bottom: 0;
+}
+
+.staff-dashboard-main,
+.staff-dashboard-side {
+  min-width: 0;
+  min-height: 0;
+}
+
+.staff-dashboard-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.staff-dashboard-main > .card {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+
+.staff-dashboard-main > .card > .card-body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+.staff-dashboard-main .table-scroll {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 220px;
+  max-height: none;
+  overflow: auto;
+}
+
+.staff-dashboard-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.staff-dashboard-side > .card {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+}
+
+.staff-dashboard-side > .staff-calendar-card {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.staff-dashboard-side > .staff-calendar-card > .card-body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.activity-card .activity-log-list {
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.staff-dashboard-main > .quick-actions-section {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 12px;
+}
+
+.quick-actions-section .quick-actions-heading {
+  margin-bottom: 10px;
+}
+
+.quick-actions-section .action-buttons-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.quick-actions-section .action-btn {
+  min-height: 66px;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 7px;
+  padding: 8px;
+}
+
+.quick-actions-section .action-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.quick-actions-section .action-copy strong {
+  font-size: 11px;
+}
+
+.quick-actions-section .action-copy small {
+  font-size: 9px;
+}
+
+@media (max-width: 1000px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+
+  .staff-dashboard-main {
+    height: auto;
+  }
+
+  .staff-dashboard-main > .card {
+    flex: 0 0 auto;
+    min-height: auto;
+  }
+
+  .staff-dashboard-main > .card > .card-body {
+    display: block;
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+
+  .staff-dashboard-main .table-scroll {
+    min-height: 0;
+    max-height: 220px;
+  }
+}
+
+@media (max-width: 760px) {
+  .quick-actions-section .action-buttons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .quick-actions-section .action-buttons-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .staff-dashboard-main .table-scroll {
+    max-height: 200px;
+  }
+}
+
+/* FORKFUL: keep Today's Bookings table visible inside its card.
+   The shared table helper inserts .forkful-table-filter before .table-scroll.
+   Its default 100% flex-basis is designed for page-level tables, not this
+   column layout, so scope the sizing here to the bookings card. */
+.staff-dashboard-main > .card {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.staff-dashboard-main > .card > .card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Keep the auto-inserted search field at its natural height. */
+.staff-dashboard-main > .card > .card-body > .forkful-table-filter {
+  flex: 0 0 auto;
+  grid-column: auto;
+  min-height: 0;
+  width: 100%;
+  margin: 0 0 10px;
+}
+
+/* Correct class: the HTML uses .table-scroll (not .bookings-table-scroll). */
+.staff-dashboard-main > .card > .card-body > .table-scroll,
+.staff-dashboard-main > .card > .card-body > .forkful-table-filter + .table-scroll {
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  display: block;
+  flex: 1 1 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 220px;
+  height: auto;
+  max-height: none;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+  padding-bottom: 0;
+}
+
+.staff-dashboard-main .table-scroll .data-table {
+  width: 100%;
+  max-width: 100%;
+}
+
+.staff-dashboard-main .table-scroll .table-sticky thead th {
+  z-index: 1 !important;
+}
+
+.staff-dashboard-main > .quick-actions-section {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1000px) {
+  .staff-dashboard-main > .card {
+    min-height: 0;
+  }
+
+  .staff-dashboard-main > .card > .card-body {
+    display: block;
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .staff-dashboard-main > .card > .card-body > .table-scroll,
+  .staff-dashboard-main > .card > .card-body > .forkful-table-filter + .table-scroll {
+    flex: 0 1 auto;
+    height: auto;
+    min-height: 180px;
+    max-height: 260px;
+  }
+}
+
+@media (max-width: 520px) {
+  .staff-dashboard-main > .card > .card-body > .table-scroll,
+  .staff-dashboard-main > .card > .card-body > .forkful-table-filter + .table-scroll {
+    min-height: 160px;
+    max-height: 220px;
+  }
+}

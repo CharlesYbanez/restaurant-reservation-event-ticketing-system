@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forkful - My Account</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="./customer_manage_account.css">
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/forkfulSkeleton.css">
+  <link rel="stylesheet" href="../shared/forkfulNav.css">
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="logo-circle">
+          <img class="forkful-logo-mark" src="/forkful-logo.svg" alt="Forkful Pasta Bar logo">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Forkful</span>
+          <span class="brand-subtitle">PASTA BAR</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="../customer_dashboard/customer_dashboard.html" class="nav-item" title="Dashboard">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        </a>
+        <a href="../customer_reservation/customer_reservation.html" class="nav-item" title="Reservations">
+          <i class="fa-solid fa-utensils"></i>
+          <span>Reserve</span>
+        </a>
+        <a href="../customer_explore_events/customer_explore_events.html" class="nav-item" title="Events">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>Events</span>
+        </a>
+        <a href="../customer_manage_event/customer_manage_event.html" class="nav-item" title="Manage Reservations">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>Manage Reservations</span>
+        </a>
+        <a href="./customer_manage_account.html" class="nav-item active profile-badge" title="Profile">
+          <i class="fa-regular fa-user"></i>
+          <span>Account</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main class="container-fluid account-wrapper">
+    <div class="account-card">
+
+      <!-- PROFILE HEADER BANNER -->
+      <div class="profile-header-banner">
+        <div class="profile-user-info">
+          <div class="profile-avatar"><img class="forkful-avatar-image" src="/forkful-avatar.svg" alt="Default profile avatar"></div>
+          <div class="profile-titles">
+            <div class="profile-name-row">
+              <h2 id="profile-display-name" class="skeleton skeleton-text"></h2>
+              <span class="role-badge"><i class="fa-solid fa-user"></i> Customer</span>
+            </div>
+            <p class="profile-id skeleton skeleton-text" id="profile-display-id"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT GRID -->
+      <div class="account-grid">
+
+        <!-- ACCOUNT INFORMATION PANEL -->
+        <div class="panel">
+          <div class="panel-header">
+            <i class="fa-solid fa-id-card panel-icon"></i>
+            <div>
+              <h2>Account Information</h2>
+              <p class="panel-sub">Manage your profile details and password.</p>
+            </div>
+          </div>
+
+          <form id="accountForm" class="info-form">
+            <div class="input-group">
+              <label for="usernameInput">Username</label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-user input-icon"></i>
+                <input type="text" id="usernameInput" value="JuanDelaCruz12" disabled>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="passwordInput">Password</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="passwordInput" value="supersecret123" disabled>
+                <button type="button" class="toggle-pwd-btn" id="pwdToggle" title="Show/Hide Password">
+                  <i class="fa-regular fa-eye" id="pwdIcon"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="editBtn" style="margin-top: 0.5rem;">
+              <i class="fa-solid fa-pen-to-square"></i>
+              <span id="editBtnText">Edit Information</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- SESSION SECURITY / LOGOUT PANEL -->
+        <div class="panel logout-panel-column">
+          <div class="panel-header">
+            <i class="fa-solid fa-shield-halved panel-icon"></i>
+            <div>
+              <h2>Session Security</h2>
+              <p class="panel-sub">Manage your active customer session.</p>
+            </div>
+          </div>
+          
+          <div class="logout-panel-body">
+            <p class="logout-description">Sign out securely when you are done managing your account settings or reservations on this terminal.</p>
+            <button class="logout-action-btn" id="open-logout-modal-btn" type="button">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+              <div>
+                <strong>Log Out</strong>
+                <span>End your session on this device</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Phone number notification modal -->
+  <div id="account-message-overlay" class="modal-overlay hidden" role="presentation">
+    <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="account-message-title">
+      <div class="modal-header"><i class="fa-solid fa-circle-exclamation"></i><span id="account-message-title">Notice</span></div>
+      <div class="modal-body" id="account-message-body"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-yes" id="account-message-ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone number OTP verification modal -->
+  <div id="phone-otp-overlay" class="modal-overlay hidden" role="presentation">
+    <div class="modal-card phone-otp-card" role="dialog" aria-modal="true" aria-labelledby="phone-otp-title">
+      <div class="modal-header"><i class="fa-solid fa-mobile-screen-button"></i><span id="phone-otp-title">Verify your new phone number</span></div>
+      <div class="modal-body">
+        <p id="phone-otp-target">Enter the verification code sent to your new number.</p>
+        <label class="phone-otp-label" for="phone-otp-input">Verification code</label>
+        <input id="phone-otp-input" class="phone-otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter OTP">
+        <p id="phone-otp-notice" class="phone-otp-notice" role="status">The SMS may take a short time to arrive.</p>
+        <p id="phone-otp-countdown" class="phone-otp-countdown">You can request another code in 60 seconds.</p>
+      </div>
+      <div class="modal-actions phone-otp-actions">
+        <button type="button" class="btn-modal-no" id="phone-otp-change">Change Number</button>
+        <button type="button" class="btn-modal-no" id="phone-otp-resend" disabled>Resend OTP</button>
+        <button type="button" class="btn-modal-yes" id="phone-otp-verify">Verify</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DIALOG OVERLAYS -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <!-- Modal: Confirm Logout -->
+    <div id="modal-confirm-logout" class="modal-card hidden">
+      <div class="modal-header"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</div>
+      <div class="modal-body">Are you sure you want to end your session and log out?</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-no" id="logout-no-btn">No</button>
+        <button type="button" class="btn-modal-yes" id="logout-yes-btn">Yes</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./customer_manage_account.ts"></script>
+  <script type="module" src="../shared/forkfulNav.js"></script>
+</body>
+</html>

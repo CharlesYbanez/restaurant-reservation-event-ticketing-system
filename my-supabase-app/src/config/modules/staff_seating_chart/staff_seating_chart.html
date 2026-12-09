@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forkful - Seating Chart</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="./staff_seating_chart.css" />
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/forkfulNav.css">
+  <link rel="stylesheet" href="../shared/forkfulSkeleton.css">
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="top-nav">
+    <div class="brand">
+      <div class="logo-circle">
+        <img class="forkful-logo-mark" src="/forkful-logo.svg" alt="Forkful Pasta Bar logo">
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">Forkful</span>
+        <span class="brand-subtitle">PASTA BAR</span>
+      </div>
+    </div>
+
+        <nav class="nav-icons" aria-label="Staff navigation">
+      <a href="../staff_dashboard/staff_dashboard.html" class="nav-btn" id="nav-home" title="Dashboard"><i class="fa-solid fa-house"></i></a>
+      <a href="./staff_seating_chart.html" class="nav-btn active" id="nav-seating" title="Seating Chart" aria-current="page"><i class="fa-solid fa-chair"></i></a>
+      <a href="../staff_reservation_approvals/staff_reservation_approvals.html" class="nav-btn" id="nav-approvals" title="Review Reservation Requests"><i class="fa-solid fa-clipboard-check"></i><span class="nav-count-badge" id="pendingApprovalsNavBadge" hidden></span></a>
+      <a href="../staff_reservation_records/staff_reservation_records.html" class="nav-btn" id="nav-records" title="Reservation Records"><i class="fa-solid fa-rectangle-list"></i></a>
+      <a href="../staff_event_registrations/staff_event_registrations.html" class="nav-btn" id="nav-event-registrations" title="Event Registrations"><i class="fa-solid fa-calendar-check"></i></a>
+      <a href="../staff_reservation_logs/staff_reservation_logs.html" class="nav-btn" id="nav-logs" title="Reservation Request Logs"><i class="fa-solid fa-list-check"></i></a>
+      <a href="../staff_profile/staff_profile.html" class="nav-btn profile-btn" id="nav-profile" title="Staff Profile"><i class="fa-solid fa-circle-user"></i></a>
+    </nav>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="container-fluid main-container">
+
+    <!-- PAGE TITLE -->
+    <h2 class="page-title">Seating Chart</h2>
+    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem;">
+      <p id="seating-date" class="skeleton skeleton-text"></p>
+      <label for="seatingDateFilter">Date</label>
+      <input id="seatingDateFilter" type="date" aria-label="Seating schedule date" />
+      <label for="timeBlockFilter">Meal period</label>
+      <select id="timeBlockFilter"><option value="lunch">Lunch · 12 PM–5 PM</option><option value="dinner">Dinner · 5 PM–11 PM</option></select>
+      <label for="reservationTimeFilter">View time</label>
+      <select id="reservationTimeFilter" aria-label="Time to display on the seating chart"></select>
+    </div>
+    <p id="seatingNotice" role="status" aria-live="polite"></p>
+    <div id="restaurantClosedBanner" class="restaurant-closed-banner" role="status" aria-live="polite" hidden><i class="fa-solid fa-circle-exclamation"></i><span>The restaurant is closed on this date</span><small id="restaurantClosedReason"></small></div>
+
+    <!-- Reservations whose 15-minute arrival grace period has elapsed. -->
+    <section id="noShowAlertPanel" class="no-show-alert-panel hidden" aria-live="polite" aria-labelledby="noShowAlertHeading">
+      <div class="no-show-alert-heading-row">
+        <i class="fa-solid fa-clock"></i>
+        <h3 id="noShowAlertHeading">No-show eligible reservations</h3>
+      </div>
+      <p class="no-show-alert-description">These customers have not been marked seated and are at least 15 minutes past their reservation time.</p>
+      <ul id="noShowEligibleList" class="no-show-alert-list"></ul>
+    </section>
+
+    <!-- STATUS LEGEND INDICATORS -->
+    <div class="legend-bar">
+      <div class="legend-item">
+        <span class="legend-box available-box"></span>
+        <span class="legend-text">-Available</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-box occupied-box"></span>
+        <span class="legend-text">-Occupied</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-box reserved-box"></span>
+        <span class="legend-text">-Reserved</span>
+      </div>
+      <div class="legend-item"><span class="legend-box closed-box"></span><span class="legend-text">-Closed</span></div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- FLOORPLAN CONTAINER: side-by-side on wide screens, stacked on small screens -->
+    <div class="seating-areas-grid">
+      <section class="seating-area-section" aria-labelledby="dine-inside-heading">
+        <h3 id="dine-inside-heading" class="seating-area-heading">Dine Inside</h3>
+        <div class="floorplan-container"><div class="floorplan-grid" id="dine-inside-grid" aria-busy="true"><article class="skeleton-card"><span class="skeleton skeleton-line medium"></span></article><article class="skeleton-card"><span class="skeleton skeleton-line medium"></span></article></div></div>
+      </section>
+      <section class="seating-area-section" aria-labelledby="alfresco-heading">
+        <h3 id="alfresco-heading" class="seating-area-heading">Alfresco</h3>
+        <div class="floorplan-container"><div class="floorplan-grid" id="alfresco-grid" aria-busy="true"><article class="skeleton-card"><span class="skeleton skeleton-line medium"></span></article><article class="skeleton-card"><span class="skeleton skeleton-line medium"></span></article></div></div>
+      </section>
+    </div>
+
+  <!-- TABLE DETAILS MODAL OVERLAY -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div id="modal-table-details" class="modal-card">
+      <div class="modal-header">
+        <i class="fa-solid fa-chair"></i> Table Details
+      </div>
+      <div class="modal-body">
+        <h3 id="modal-table-number" style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem; color: #111;">Table --</h3>
+        <p id="modal-table-status" style="margin-bottom: 1rem; font-weight: 700;">Status: Loading...</p>
+        
+        <div class="details-box">
+          <p><strong>Capacity:</strong> <span id="modal-table-capacity">--</span></p>
+          <p><strong>Guest Name:</strong> <span id="modal-table-guest">None</span></p>
+          <p><strong>Phone Number:</strong> <span id="modal-customer-phone">N/A</span></p>
+          <p><strong>Email:</strong> <span id="modal-customer-email">N/A</span></p>
+          <p><strong>Reservation Code / Ticket:</strong> <span id="modal-confirmation-code">N/A</span></p>
+          <p><strong>Guests:</strong> <span id="modal-reservation-guests">N/A</span></p>
+          <p><strong>Time Block:</strong> <span id="modal-time-block">N/A</span></p>
+          <p><strong>Reservation Status:</strong> <span id="modal-reservation-status">N/A</span></p>
+          <p><strong>Reservation Source:</strong> <span id="modal-table-source">N/A</span></p>
+          <p><strong>Reserved Time:</strong> <span id="modal-table-time">N/A</span></p>
+          <p><strong>Reservation Date:</strong> <span id="modal-reservation-date">N/A</span></p>
+          <p><strong>Reservation:</strong> <span id="modal-reservation-id">N/A</span></p>
+          <p><strong>Seated At:</strong> <span id="modal-seated-at">N/A</span></p>
+          <p id="modal-grace-warning" class="modal-grace-warning" role="status" hidden></p>
+          <section id="modal-other-reservations" class="modal-other-reservations" hidden aria-label="Customer other reservations"></section>
+          <section id="modal-preorder-details" class="modal-preorder-details" hidden aria-label="Customer pre-order">
+            <h4>Customer Pre-order</h4>
+            <ul id="modal-preorder-items" class="modal-preorder-items"><li>No pre-order.</li></ul>
+            <p><strong>Order Total:</strong> <span id="modal-preorder-total">—</span></p>
+            <p><strong>Reservation Fee Paid:</strong> <span id="modal-preorder-fee">—</span></p>
+            <p><strong>Remaining Balance:</strong> <span id="modal-preorder-balance">—</span></p>
+          </section>
+          <p id="modal-action-notice" role="status"></p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-modal-yes" id="markSeatedButton" type="button">Mark Seated</button>
+        <button class="btn-modal-yes" id="finishSeatingButton" type="button">Finish Dining</button>
+        <button class="btn-modal-no-show" id="markNoShowButton" type="button" style="display:none">Mark No-Show</button>
+        <button class="btn-modal-yes" id="closeDetailsButton" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom JavaScript -->
+  <script type="module" src="./staff_seating_chart.ts"></script>
+  <script type="module" src="../shared/adminApprovalBadge.ts"></script>
+  <script type="module" src="../shared/forkfulNav.js"></script>
+</body>
+</html>

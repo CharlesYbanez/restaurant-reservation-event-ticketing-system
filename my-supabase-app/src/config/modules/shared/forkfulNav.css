@@ -1,0 +1,267 @@
+/* FORKFUL: Customer-matched logo plus the established staff icon navigation style. */
+header.top-nav .brand,
+header.navbar .brand {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-width: 0;
+}
+header.top-nav .logo-circle,
+header.navbar .logo-circle {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f7ebd9;
+  background: rgba(255,255,255,.10);
+}
+header.top-nav .logo-circle .forkful-logo-mark,
+header.navbar .logo-circle .forkful-logo-mark {
+  display: block;
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+header.top-nav .brand-text,
+header.navbar .brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+header.top-nav .brand-title,
+header.navbar .brand-title {
+  margin: 0;
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+header.top-nav .brand-subtitle,
+header.navbar .brand-subtitle {
+  display: block;
+  margin-top: 2px;
+  color: rgba(255,255,255,.75);
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+}
+
+/* Match the existing staff dashboard/reservation approval navbar controls. */
+header.top-nav .nav-icons,
+header.navbar .nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+header.top-nav .nav-btn,
+header.navbar .nav-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.35rem;
+  cursor: pointer;
+  width: auto;
+  height: auto;
+  padding: .5rem .75rem;
+  border-radius: 8px;
+  transition: all .2s ease;
+  position: relative;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+header.top-nav .nav-btn:hover,
+header.navbar .nav-btn:hover {
+  background-color: rgba(255,255,255,.15);
+  transform: translateY(-1px);
+}
+header.top-nav .nav-btn.active,
+header.navbar .nav-btn.active {
+  color: #ffd7a8;
+  background-color: rgba(255,255,255,.13);
+  animation: forkfulNavHighlightIn .28s ease-out both;
+}
+header.top-nav .nav-btn.active::before,
+header.navbar .nav-btn.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 3px;
+  background-color: #ffd7a8;
+  border-radius: 2px;
+  transform-origin: center;
+  animation: forkfulNavBarIn .3s ease-out both;
+}
+header.top-nav .nav-btn.active::after,
+header.navbar .nav-btn.active::after { content: none; }
+header.top-nav .nav-btn.active i,
+header.navbar .nav-btn.active i { animation: forkfulNavIconPulse .42s ease-out both; }
+@keyframes forkfulNavHighlightIn {
+  from { background-color: rgba(255,255,255,0); }
+  to { background-color: rgba(255,255,255,.13); }
+}
+@keyframes forkfulNavBarIn {
+  from { opacity: 0; transform: scaleY(.45) translateX(-2px); }
+  to { opacity: 1; transform: scaleY(1) translateX(0); }
+}
+@keyframes forkfulNavIconPulse {
+  0% { transform: scale(.94); }
+  55% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  header.top-nav .nav-btn.active,
+  header.navbar .nav-btn.active,
+  header.top-nav .nav-btn.active::before,
+  header.navbar .nav-btn.active::before,
+  header.top-nav .nav-btn.active i,
+  header.navbar .nav-btn.active i { animation: none; }
+}
+header.top-nav .nav-btn:focus-visible,
+header.navbar .nav-btn:focus-visible {
+  outline: 2px solid #f7ebd9;
+  outline-offset: 3px;
+}
+
+/* Pending reservation approval count on the existing admin icon navigation. */
+.nav-btn { position: relative; }
+.nav-count-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 1px solid #3B070B;
+  border-radius: 999px;
+  background: #C5A059;
+  color: #3B070B;
+  font-size: .65rem;
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.nav-count-badge[hidden] { display: none !important; }
+
+/* FORKFUL: shared brand sizing and accessible compact navigation across roles. */
+header.top-nav .brand, header.navbar .brand, header.site-header .logo, header.navbar-header .logo-container,
+header.brand-bar .logo-placeholder, header.calendar-header .brand {
+  display: flex; align-items: center; gap: .75rem; min-width: 0;
+}
+header.site-header .logo {
+  width: 44px !important; height: 44px !important; min-width: 44px !important;
+  flex: 0 0 44px; display: grid; place-items: center;
+}
+header.site-header .logo svg, header.site-header .logo img {
+  width: 28px !important; height: 28px !important; min-width: 28px; object-fit: contain;
+}
+header.brand-bar .logo-placeholder {
+  width: 44px !important; height: 44px !important; min-width: 44px !important;
+  flex: 0 0 44px; display: grid; place-items: center;
+}
+header.brand-bar .logo-placeholder .forkful-logo-mark {
+  width: 28px !important; height: 28px !important; min-width: 28px; object-fit: contain;
+}
+header.calendar-header .brand-mark {
+  width: 44px !important; height: 44px !important; min-width: 44px !important;
+  flex: 0 0 44px; display: grid; place-items: center;
+}
+header.calendar-header .brand-mark .forkful-logo-mark {
+  width: 28px !important; height: 28px !important; min-width: 28px; object-fit: contain;
+}
+header.top-nav .logo-circle, header.navbar .logo-circle, header.navbar .logo-badge {
+  width: 44px !important; height: 44px !important; min-width: 44px !important;
+  flex: 0 0 44px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; box-sizing: border-box;
+}
+header.top-nav .forkful-logo-mark, header.navbar .forkful-logo-mark,
+header.navbar-header .brand-logo, header.site-header .logo img {
+  width: 28px; height: 28px; min-width: 28px; object-fit: contain; display: block;
+}
+header.navbar-header .brand-logo { width: 44px !important; height: 44px !important; min-width: 44px; margin-right: .35rem !important; }
+header.top-nav, header.navbar { position: sticky; top: 0; z-index: 1000; }
+.forkful-nav-toggle {
+  display: none; width: 44px; height: 44px; flex: 0 0 44px; padding: 10px;
+  border: 1px solid rgba(255,255,255,.28); border-radius: 10px;
+  background: rgba(255,255,255,.08); color: #fff; cursor: pointer;
+  align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+}
+.forkful-nav-toggle span { display: block; width: 19px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .18s ease, opacity .18s ease; }
+.forkful-nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+.forkful-nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.forkful-nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 760px) {
+  header.top-nav, header.navbar { display: flex; align-items: center; justify-content: space-between; gap: .55rem; flex-wrap: nowrap; padding: .55rem .8rem !important; }
+  header.top-nav .brand, header.navbar .brand { flex: 1 1 auto; min-width: 0; }
+  header.top-nav .brand-title, header.navbar .brand-title { font-size: 1.22rem; }
+  .forkful-nav-toggle { display: inline-flex; order: 3; }
+  header.top-nav > nav.nav-icons, header.navbar > nav.nav-icons,
+  header.navbar .nav-container > nav.nav-icons, header.navbar .nav-container > nav.nav-menu,
+  header.navbar > nav.nav-menu {
+    display: none !important; position: absolute; top: calc(100% + 1px); left: 0; right: 0; z-index: 1001;
+    width: 100%; max-width: none; margin: 0; padding: 12px; gap: 7px;
+    flex-direction: column; align-items: stretch; justify-content: flex-start;
+    background: #3b070b; color: #fff; box-shadow: 0 12px 24px rgba(0,0,0,.2);
+    border-top: 1px solid rgba(255,255,255,.12);
+  }
+  header.top-nav > nav.nav-icons.forkful-nav-open, header.navbar > nav.nav-icons.forkful-nav-open,
+  header.navbar .nav-container > nav.nav-icons.forkful-nav-open,
+  header.navbar .nav-container > nav.nav-menu.forkful-nav-open, header.navbar > nav.nav-menu.forkful-nav-open { display: flex !important; }
+  header.top-nav nav.nav-icons .nav-btn, header.navbar nav.nav-icons .nav-btn,
+  header.navbar nav.nav-menu .nav-item { width: 100%; min-height: 44px; justify-content: flex-start; padding: .65rem .9rem; border-radius: 9px; font-size: .95rem; }
+  header.top-nav nav.nav-icons .nav-btn.active::before, header.navbar nav.nav-icons .nav-btn.active::before { left: 0; top: 10%; bottom: 10%; }
+  header.top-nav .nav-count-badge, header.navbar .nav-count-badge { top: 50%; right: 12px; transform: translateY(-50%); }
+  header.navbar .nav-container { width: 100%; flex-direction: row !important; align-items: center; gap: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .forkful-nav-toggle span { transition: none; } }
+
+
+/* FORKFUL: show readable labels when mobile navigation is expanded. */
+header.top-nav .nav-btn .forkful-nav-label,
+header.navbar .nav-btn .forkful-nav-label { display: none; }
+@media (max-width: 760px) {
+  header.top-nav nav.nav-icons .nav-btn,
+  header.navbar nav.nav-icons .nav-btn,
+  header.navbar nav.nav-menu .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: .7rem;
+    min-width: 0;
+  }
+  header.top-nav nav.nav-icons .nav-btn .forkful-nav-label,
+  header.navbar nav.nav-icons .nav-btn .forkful-nav-label {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: .82rem;
+    line-height: 1.2;
+    text-align: left;
+  }
+  header.navbar nav.nav-menu .nav-item span {
+    display: inline-block !important;
+    min-width: 0;
+    max-width: calc(100% - 2.5rem);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: .82rem;
+    line-height: 1.2;
+  }
+  header.navbar nav.nav-menu .nav-item { gap: .7rem; }
+}
