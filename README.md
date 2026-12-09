@@ -19,6 +19,7 @@
 ## Table of Contents
 
 - [About the Project](#about-the-project)
+- [Design Files](#design-files)
 - [Key Features](#key-features)
 - [User Roles](#user-roles)
 - [Tech Stack](#tech-stack)
@@ -46,6 +47,15 @@ This system gives **Forkful Pasta Bar** one place to:
 3. **Manage everything behind the scenes**: staff review reservations, run the seating chart, and admins manage events, tickets, content, employees and reports.
 
 > The app is a static front end (Vite + TypeScript) that talks directly to a **Supabase** backend (Postgres, Auth, Storage, RPC functions and Edge Functions).
+
+---
+
+## Design Files
+
+| Fidelity | Tool | Link |
+| --- | --- | --- |
+| **High fidelity** | Figma | [View the high-fidelity design](https://www.figma.com/design/kEXKlLacKcLe1hMTHVd9R4) |
+| **Low fidelity** | Balsamiq | [View the low-fidelity wireframes](https://balsamiq.cloud/sw66130/pjyc54v/rE825) |
 
 ---
 
